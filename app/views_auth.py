@@ -11,6 +11,7 @@ import requests
 import json
 import random
 import string
+from urllib.parse import quote
 from itsdangerous import URLSafeTimedSerializer
 
 # Flask modules
@@ -56,6 +57,29 @@ from app.utilities.recaptcha import verify_recaptcha
 auth_bp = Blueprint("auth_bp", __name__)
 
 
+def safe_next(target, default="/app"):
+    """Return target if it is a path on this site, otherwise default.
+
+    Used for every redirect that follows a ?next= parameter, so a crafted
+    login link can't send users to another site after they sign in.
+
+    Args:
+        target: The requested redirect target, e.g. "/oauth/authorize?client_id=...".
+        default: Where to go when target is missing or points off-site.
+
+    Returns:
+        str: A safe local path.
+    """
+    if (
+        not target
+        or not target.startswith("/")
+        or target.startswith("//")
+        or "\\" in target
+    ):
+        return default
+    return target
+
+
 @lm.user_loader
 def load_user(user_id):
     """Load a user from the database by ID.
@@ -82,7 +106,8 @@ def unauthorized_callback():
     Returns:
         Response: Redirect to the login page.
     """
-    return redirect("/login?next=" + request.path)
+    # Keep the query string too: /oauth/authorize needs all of its parameters back
+    return redirect("/login?next=" + quote(request.full_path.rstrip("?")))
 
 
 @auth_bp.route("/logout")
@@ -249,7 +274,7 @@ def login():
                 redirect_url = "/two-factor"
 
                 if "next" in request.args:
-                    redirect_url += "?next=" + request.args["next"]
+                    redirect_url += "?next=" + quote(safe_next(request.args["next"]))
                 return redirect(redirect_url)
 
             # Otherwise log them in
@@ -259,15 +284,16 @@ def login():
                     appTimezone
                 )
                 current_user.save()
-                if "next" in request.args:
-                    return redirect(request.args["next"])
-                else:
-                    return redirect(url_for("private_bp.private_index"))
+                return redirect(
+                    safe_next(
+                        request.args.get("next"), url_for("private_bp.private_index")
+                    )
+                )
         else:
             flash("Incorrect username or password. Please try again.", "danger")
 
     # Preserve next url the user was going before login redirect, if it exists
-    next = request.args["next"] if "next" in request.args else "/app"
+    next = safe_next(request.args.get("next"))
 
     return render_template(
         "public/auth/login.html", form=form, user=current_user, next=next
@@ -327,10 +353,9 @@ def two_factor():
             login_user(user)
             current_user.last_login = datetime.now(timezone.utc).replace(tzinfo=None)
             current_user.save()
-            if "next" in request.args:
-                return redirect(request.args["next"])
-            else:
-                return redirect(url_for("private_bp.private_index"))
+            return redirect(
+                safe_next(request.args.get("next"), url_for("private_bp.private_index"))
+            )
         else:
             flash("This code was not correct.", "danger")
             return render_template(
@@ -394,7 +419,11 @@ def email_confirmation_by_code():
                     "Thank you for confirming your email address!", category="success"
                 )
 
-                return redirect(url_for("private_bp.private_index"))
+                return redirect(
+                    safe_next(
+                        request.args.get("next"), url_for("private_bp.private_index")
+                    )
+                )
             else:
                 flash("This code was not correct.", "danger")
                 return render_template(
@@ -648,7 +677,7 @@ def login_callback_google():
             )
 
         # We preserved the next page to go to after login in the oauth state earlier, reading it back here
-        next = request.args.get("state", "/app")
+        next = safe_next(request.args.get("state"))
         return redirect(next)
     else:
         flash(

@@ -1,6 +1,6 @@
 <a
 	{% if next %}
-		href="/login?sso=google&next={{ next }}"
+		href="/login?sso=google&next={{ next | urlencode }}"
 	{% else %}
 		href="/login?sso=google"
 	{% endif %}

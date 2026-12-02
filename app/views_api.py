@@ -4,6 +4,8 @@ This module defines the REST API endpoints for email validation,
 credit balance retrieval, and API key testing.
 """
 
+from hashlib import sha256
+
 # Flask modules
 from flask import (
     Blueprint,
@@ -14,14 +16,34 @@ from flask import (
 )
 
 
+from flask_limiter.util import get_remote_address
+
 # App modules
+
 from app import csrf
-from app.models import Users, APIKeys
+from app.models import Users, APIKeys, OAuth2Token
 from app.views import limiter
 from app.config import appTimezone
 from app.utilities.validation import validate_email
 
 api_bp = Blueprint("api_bp", __name__)
+
+
+def api_rate_limit_key():
+    """Rate-limit API calls per credential rather than per IP address.
+
+    Requests relayed by the MCP server all come from one IP, so an IP-based
+    limit would make every Claude user share a single budget.
+
+    Returns:
+        str: A key identifying the API key or token, or the client IP if neither.
+    """
+    credential = request.headers.get("x-api-key") or request.headers.get(
+        "Authorization"
+    )
+    if credential:
+        return "credential:" + sha256(credential.encode("utf-8")).hexdigest()
+    return get_remote_address()
 
 
 def invalid_api_key_response():
@@ -50,7 +72,7 @@ def no_api_key_response():
             jsonify(
                 {
                     "status": "error",
-                    "message": "API key is missing. Please provide an API key in the 'x-api-key' header.",
+                    "message": "API key is missing. Please provide an API key in the 'x-api-key' header, or an OAuth access token in the 'Authorization: Bearer' header.",
                 }
             ),
             401,
@@ -125,19 +147,69 @@ def validate_request_json(request):
         no_json_body_response()
 
 
-def get_user_from_api_key(request):
-    """Fetch the user associated with the provided API key.
+def invalid_token_response():
+    """Abort with 401 and the standard OAuth header for a bad or expired access token.
+
+    The MCP server checks tokens before calling us, so this mostly catches a
+    token revoked in the moment between that check and this request.
+    """
+    response = make_response(
+        jsonify(
+            {
+                "status": "error",
+                "message": "The access token is invalid, expired or revoked.",
+            }
+        ),
+        401,
+    )
+    response.headers["WWW-Authenticate"] = 'Bearer error="invalid_token"'
+    abort(response)
+
+
+def get_user_from_oauth_token(token_plain):
+    """Fetch the user an OAuth access token was issued for.
 
     Args:
-        request: The Flask request object containing the x-api-key header.
+        token_plain: The access token from the Authorization header.
 
     Returns:
-        Users: The user object associated with the API key.
+        Users: The user who approved the token.
 
     Note:
-        Aborts with appropriate error responses if the API key is
+        Aborts with a 401 if the token is unknown, expired, revoked, or
+        lacks the "validate" scope.
+    """
+    token = OAuth2Token.find_by_access_token(token_plain) if token_plain else None
+    if (
+        not token
+        or not token.is_access_token_valid()
+        or "validate" not in token.get_scope().split()
+    ):
+        invalid_token_response()
+    return token.user
+
+
+def get_user_from_api_key(request):
+    """Fetch the user associated with the provided API key or OAuth token.
+
+    Accepts either an API key in the x-api-key header, or an OAuth access
+    token in "Authorization: Bearer <token>" (issued to apps like Claude).
+
+    Args:
+        request: The Flask request object.
+
+    Returns:
+        Users: The user object associated with the credential.
+
+    Note:
+        Aborts with appropriate error responses if the credential is
         missing, invalid, or not associated with a user.
     """
+
+    # OAuth access token, e.g. from Claude via the MCP server
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header[:7].lower() == "bearer ":
+        return get_user_from_oauth_token(auth_header[7:].strip())
 
     # Get the API key from the request headers
     api_key = request.headers.get("x-api-key")
@@ -203,7 +275,7 @@ def successful_validation_response(result):
 
 
 @api_bp.route("/test", methods=["GET", "POST"])
-@limiter.limit("50 per hour", methods=["GET", "POST"])
+@limiter.limit("50 per hour", methods=["GET", "POST"], key_func=api_rate_limit_key)
 @csrf.exempt
 def api_test():
     """A test API endpoint that requires an API key.
@@ -238,7 +310,7 @@ def api_test():
 
 
 @api_bp.route("/get-credit-balance", methods=["POST"])
-@limiter.limit("50 per hour", methods=["POST"])
+@limiter.limit("50 per hour", methods=["POST"], key_func=api_rate_limit_key)
 @csrf.exempt
 def get_credit_balance():
     """The API endpoint to get the user's credit balance.
@@ -261,7 +333,7 @@ def get_credit_balance():
 
 
 @api_bp.route("/validate-email", methods=["POST"])
-@limiter.limit("200 per hour", methods=["POST"])
+@limiter.limit("200 per hour", methods=["POST"], key_func=api_rate_limit_key)
 @csrf.exempt
 def validate_single():
     """The API endpoint to validate a single email address.

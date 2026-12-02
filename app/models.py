@@ -6,12 +6,18 @@ including user accounts, API keys, batch validation jobs, and subscription tiers
 
 from datetime import datetime, timezone, timedelta
 from email.policy import default
-from hashlib import md5
+from hashlib import md5, sha256
 import pyotp
+import time
 import uuid
 
 from flask import current_app
 from flask_login import UserMixin
+from authlib.integrations.sqla_oauth2 import (
+    OAuth2ClientMixin,
+    OAuth2AuthorizationCodeMixin,
+    OAuth2TokenMixin,
+)
 
 from app import db, bc
 from app.config import s3, appTimezone
@@ -492,3 +498,97 @@ class Users(db.Model, UserMixin):
         """
         self.credits -= amount
         self.save()
+
+
+# ---------------------------------------------------------------------------
+# OAuth 2.0 authorization server tables
+#
+# These let third-party apps such as Claude act for a user after the user
+# approves it on our consent page. MailListShield is the authorization
+# server here; this is unrelated to "Sign in with Google", where Google is
+# the authorization server and we are the client.
+# ---------------------------------------------------------------------------
+
+
+def hash_token(token_plain):
+    """Return the SHA-256 hex digest we store instead of a plaintext token.
+
+    OAuth tokens are long random strings, so a fast unsalted hash is enough
+    and keeps lookups indexable (unlike the bcrypt hashes used for API keys).
+
+    Args:
+        token_plain: The token string as the client presents it.
+
+    Returns:
+        str: 64-character hex digest.
+    """
+    return sha256(token_plain.encode("utf-8")).hexdigest()
+
+
+class OAuth2Client(db.Model, OAuth2ClientMixin):
+    """An app registered to request access, e.g. Claude via Dynamic Client Registration.
+
+    Registered clients are not tied to a user: Claude registers itself once
+    and every user then approves it separately on the consent page.
+    """
+
+    __tablename__ = "OAuth2Clients"
+
+    id = db.Column(db.Integer, primary_key=True)
+    client_id = db.Column(db.String(48), unique=True, index=True, nullable=False)
+
+
+class OAuth2AuthorizationCode(db.Model, OAuth2AuthorizationCodeMixin):
+    """Single-use code issued after the user approves a client (valid 5 minutes)."""
+
+    __tablename__ = "OAuth2AuthorizationCodes"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(
+        db.Integer, db.ForeignKey("Users.id", ondelete="CASCADE"), nullable=False
+    )
+    user = db.relationship("Users")
+
+
+class OAuth2Token(db.Model, OAuth2TokenMixin):
+    """Access and refresh token pair issued to a client for one user.
+
+    access_token and refresh_token hold SHA-256 hashes (see hash_token),
+    never the plaintext tokens.
+    """
+
+    __tablename__ = "OAuth2Tokens"
+
+    id = db.Column(db.Integer, primary_key=True)
+    user_id = db.Column(
+        db.Integer, db.ForeignKey("Users.id", ondelete="CASCADE"), nullable=False
+    )
+    user = db.relationship("Users")
+    access_token = db.Column(db.String(64), unique=True, nullable=False)
+    refresh_token = db.Column(db.String(64), index=True)
+
+    def is_refresh_token_valid(self):
+        """Return True if the refresh token can still be exchanged."""
+        return not self.refresh_token_revoked_at
+
+    def is_access_token_valid(self):
+        """Return True if the access token is neither revoked nor expired."""
+        return not self.access_token_revoked_at and not self.is_expired()
+
+    def revoke(self):
+        """Revoke both the access and the refresh token."""
+        now = int(time.time())
+        self.access_token_revoked_at = now
+        self.refresh_token_revoked_at = now
+        db.session.add(self)
+        db.session.commit()
+
+    @classmethod
+    def find_by_access_token(cls, token_plain):
+        """Look up a token row by the plaintext access token."""
+        return cls.query.filter_by(access_token=hash_token(token_plain)).first()
+
+    @classmethod
+    def find_by_refresh_token(cls, token_plain):
+        """Look up a token row by the plaintext refresh token."""
+        return cls.query.filter_by(refresh_token=hash_token(token_plain)).first()

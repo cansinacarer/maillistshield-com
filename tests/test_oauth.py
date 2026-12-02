@@ -1,0 +1,348 @@
+"""Tests for the OAuth 2.0 authorization server used by apps like Claude.
+
+They walk through the same steps Claude takes: discover the endpoints,
+register as a client, send the user to the consent page, exchange the code
+(with PKCE) for tokens, call the API, and refresh.
+"""
+
+import base64
+import hashlib
+import html
+import re
+import secrets
+import uuid
+from datetime import datetime, timezone
+from urllib.parse import parse_qs, quote, unquote, urlsplit
+
+import pytest
+
+from app import db
+
+# app.models and the views can only be imported once an app exists (the
+# Users model reads config at import time), so tests import them inside.
+
+CLAUDE_CALLBACK = "https://claude.ai/api/mcp/auth_callback"
+MCP_RESOURCE = "https://mcp.maillistshield.com/mcp"
+INTROSPECTION_SECRET = "test-introspection-secret"
+
+
+@pytest.fixture
+def oauth_app(app_instance, monkeypatch):
+    """App configured for OAuth tests, with the email validation worker stubbed."""
+    app_instance.testing = True
+    app_instance.config["WTF_CSRF_ENABLED"] = False
+    app_instance.config["MLS_MCP_INTROSPECTION_SECRET"] = INTROSPECTION_SECRET
+    monkeypatch.setattr(
+        "app.views_api.validate_email",
+        lambda email: {"email": email, "status": "valid", "status_detail": "ok"},
+    )
+    return app_instance
+
+
+@pytest.fixture
+def web(oauth_app):
+    with oauth_app.test_client() as client:
+        yield client
+
+
+def make_user(app, email_confirmed=1, credits=10):
+    from app.models import Users
+
+    with app.app_context():
+        user = Users(
+            email=f"{uuid.uuid4().hex[:12]}@example.com",
+            password="unused",
+            tier_id=1,
+            firstName="Test",
+            lastName="User",
+            newsletter=0,
+            member_since=datetime.now(timezone.utc).replace(tzinfo=None),
+            last_login=datetime.now(timezone.utc).replace(tzinfo=None),
+            email_confirmation_code="123456",
+        )
+        user.email_confirmed = email_confirmed
+        user.credits = credits
+        db.session.add(user)
+        db.session.commit()
+        return user.id
+
+
+def log_in(client, user_id):
+    with client.session_transaction() as session:
+        session["_user_id"] = str(user_id)
+        session["_fresh"] = True
+
+
+def register_claude(client, redirect_uri=CLAUDE_CALLBACK):
+    return client.post(
+        "/oauth/register",
+        json={
+            "client_name": "Claude",
+            "redirect_uris": [redirect_uri],
+            "grant_types": ["authorization_code", "refresh_token"],
+            "response_types": ["code"],
+            "token_endpoint_auth_method": "none",
+        },
+    )
+
+
+def pkce_pair():
+    verifier = secrets.token_urlsafe(48)
+    digest = hashlib.sha256(verifier.encode()).digest()
+    challenge = base64.urlsafe_b64encode(digest).rstrip(b"=").decode()
+    return verifier, challenge
+
+
+def authorize_path(client_id, challenge, resource=MCP_RESOURCE, state="xyz"):
+    return (
+        "/oauth/authorize?response_type=code"
+        f"&client_id={client_id}"
+        f"&redirect_uri={quote(CLAUDE_CALLBACK, safe='')}"
+        f"&state={state}&scope=validate"
+        f"&code_challenge={challenge}&code_challenge_method=S256"
+        f"&resource={quote(resource, safe='')}"
+    )
+
+
+def get_tokens(web, user_id):
+    """Run discovery, registration, consent and code exchange; return the token JSON."""
+    client_id = register_claude(web).get_json()["client_id"]
+    verifier, challenge = pkce_pair()
+    log_in(web, user_id)
+    approved = web.post(
+        authorize_path(client_id, challenge), data={"decision": "allow"}
+    )
+    code = parse_qs(urlsplit(approved.headers["Location"]).query)["code"][0]
+    tokens = web.post(
+        "/oauth/token",
+        data={
+            "grant_type": "authorization_code",
+            "code": code,
+            "redirect_uri": CLAUDE_CALLBACK,
+            "client_id": client_id,
+            "code_verifier": verifier,
+        },
+    ).get_json()
+    tokens["client_id"] = client_id
+    return tokens
+
+
+def bearer(token):
+    return {"Authorization": f"Bearer {token}"}
+
+
+def test_metadata(web):
+    meta = web.get("/.well-known/oauth-authorization-server").get_json()
+    assert meta["issuer"] == "https://maillistshield.com"
+    assert meta["registration_endpoint"] == "https://maillistshield.com/oauth/register"
+    assert meta["code_challenge_methods_supported"] == ["S256"]
+    assert "none" in meta["token_endpoint_auth_methods_supported"]
+
+
+def test_registration_gives_public_client_without_secret(web):
+    response = register_claude(web)
+    assert response.status_code == 201
+    body = response.get_json()
+    assert body["client_id"]
+    assert not body.get("client_secret")
+    assert body["scope"] == "validate"
+
+
+def test_registration_accepts_loopback_for_claude_code(web):
+    assert register_claude(web, "http://localhost:53682/callback").status_code == 201
+    assert register_claude(web, "http://127.0.0.1:41000/callback").status_code == 201
+
+
+def test_registration_rejects_other_redirects(web):
+    response = register_claude(web, "https://evil.example.com/callback")
+    assert response.status_code == 400
+    assert response.get_json()["error"] == "invalid_redirect_uri"
+
+
+def test_login_redirect_keeps_full_authorize_url(web, oauth_app):
+    client_id = register_claude(web).get_json()["client_id"]
+    _, challenge = pkce_pair()
+    path = authorize_path(client_id, challenge)
+
+    response = web.get(path)
+    assert response.status_code == 302
+    location = response.headers["Location"]
+    assert location.startswith("/login?next=")
+    assert unquote(location.split("next=", 1)[1]) == path
+
+    # The "Sign in with Google" link must carry the same URL, encoded
+    login_page = web.get(location).get_data(as_text=True)
+    href = html.unescape(re.search(r'href="(/login\?sso=google[^"]*)"', login_page)[1])
+    assert unquote(href.split("next=", 1)[1]) == path
+
+
+def test_full_flow_like_claude(web, oauth_app):
+    from app.models import Users
+
+    user_id = make_user(oauth_app, credits=10)
+    client_id = register_claude(web).get_json()["client_id"]
+    verifier, challenge = pkce_pair()
+    log_in(web, user_id)
+
+    consent = web.get(authorize_path(client_id, challenge))
+    assert consent.status_code == 200
+    page = consent.get_data(as_text=True)
+    assert "Claude" in page and "claude.ai" in page
+
+    approved = web.post(
+        authorize_path(client_id, challenge), data={"decision": "allow"}
+    )
+    assert approved.status_code == 302
+    redirect = urlsplit(approved.headers["Location"])
+    assert f"{redirect.scheme}://{redirect.netloc}{redirect.path}" == CLAUDE_CALLBACK
+    params = parse_qs(redirect.query)
+    assert params["state"] == ["xyz"]
+    code = params["code"][0]
+
+    exchange = {
+        "grant_type": "authorization_code",
+        "code": code,
+        "redirect_uri": CLAUDE_CALLBACK,
+        "client_id": client_id,
+    }
+    # PKCE: missing or wrong verifier is refused
+    assert web.post("/oauth/token", data=exchange).status_code == 400
+    wrong = web.post("/oauth/token", data={**exchange, "code_verifier": "x" * 50})
+    assert wrong.status_code == 400
+
+    tokens = web.post("/oauth/token", data={**exchange, "code_verifier": verifier})
+    assert tokens.status_code == 200
+    tokens = tokens.get_json()
+    assert tokens["token_type"].lower() == "bearer"
+    assert tokens["expires_in"] == 3600
+    assert tokens["refresh_token"]
+
+    # The code is single use
+    again = web.post("/oauth/token", data={**exchange, "code_verifier": verifier})
+    assert again.status_code == 400
+
+    # The API accepts the access token like an API key
+    balance = web.post(
+        "/api/get-credit-balance", headers=bearer(tokens["access_token"])
+    )
+    assert balance.status_code == 200
+    assert balance.get_json()["balance"] == 10
+
+    validated = web.post(
+        "/api/validate-email",
+        json={"email": "someone@example.com", "single_level_response": True},
+        headers=bearer(tokens["access_token"]),
+    )
+    assert validated.status_code == 200
+    assert validated.get_json()["status"] == "valid"
+    with oauth_app.app_context():
+        assert db.session.get(Users, user_id).credits == 9
+
+    # Refresh rotates both tokens and revokes the old pair
+    refreshed = web.post(
+        "/oauth/token",
+        data={
+            "grant_type": "refresh_token",
+            "refresh_token": tokens["refresh_token"],
+            "client_id": client_id,
+        },
+    )
+    assert refreshed.status_code == 200
+    new_tokens = refreshed.get_json()
+    assert new_tokens["refresh_token"] != tokens["refresh_token"]
+
+    old = web.post("/api/get-credit-balance", headers=bearer(tokens["access_token"]))
+    assert old.status_code == 401
+    assert old.headers["WWW-Authenticate"] == 'Bearer error="invalid_token"'
+    reuse = web.post(
+        "/oauth/token",
+        data={
+            "grant_type": "refresh_token",
+            "refresh_token": tokens["refresh_token"],
+            "client_id": client_id,
+        },
+    )
+    assert reuse.status_code == 400
+    assert reuse.get_json()["error"] == "invalid_grant"
+
+    new = web.post(
+        "/api/get-credit-balance", headers=bearer(new_tokens["access_token"])
+    )
+    assert new.status_code == 200
+
+
+def test_introspection_for_mcp_server(web, oauth_app):
+    tokens = get_tokens(web, make_user(oauth_app))
+    headers = {"x-introspection-secret": INTROSPECTION_SECRET}
+
+    active = web.post(
+        "/oauth/introspect", data={"token": tokens["access_token"]}, headers=headers
+    ).get_json()
+    assert active["active"] is True
+    assert active["scope"] == "validate"
+    assert active["client_id"] == tokens["client_id"]
+
+    unknown = web.post("/oauth/introspect", data={"token": "nope"}, headers=headers)
+    assert unknown.get_json() == {"active": False}
+
+    no_secret = web.post("/oauth/introspect", data={"token": tokens["access_token"]})
+    assert no_secret.status_code == 401
+
+
+def test_deny_returns_access_denied(web, oauth_app):
+    client_id = register_claude(web).get_json()["client_id"]
+    _, challenge = pkce_pair()
+    log_in(web, make_user(oauth_app))
+    denied = web.post(authorize_path(client_id, challenge), data={"decision": "deny"})
+    assert denied.status_code == 302
+    assert parse_qs(urlsplit(denied.headers["Location"]).query)["error"] == [
+        "access_denied"
+    ]
+
+
+def test_unconfirmed_email_is_sent_to_confirm_first(web, oauth_app):
+    client_id = register_claude(web).get_json()["client_id"]
+    _, challenge = pkce_pair()
+    path = authorize_path(client_id, challenge)
+    log_in(web, make_user(oauth_app, email_confirmed=0))
+    response = web.get(path)
+    assert response.status_code == 302
+    location = response.headers["Location"]
+    assert location.startswith("/email-confirmation?next=")
+    assert unquote(location.split("next=", 1)[1]) == path
+
+
+def test_token_for_another_service_is_refused(web, oauth_app):
+    client_id = register_claude(web).get_json()["client_id"]
+    _, challenge = pkce_pair()
+    log_in(web, make_user(oauth_app))
+    response = web.get(
+        authorize_path(client_id, challenge, resource="https://other.example.com/mcp")
+    )
+    assert response.status_code == 400
+
+
+def test_api_key_still_works(web, oauth_app):
+    from app.models import APIKeys, Users
+    from app.utilities.helpers import generate_api_key_and_hash
+
+    user_id = make_user(oauth_app)
+    with oauth_app.app_context():
+        plain, key_hash = generate_api_key_and_hash()
+        db.session.add(APIKeys(db.session.get(Users, user_id), key_hash))
+        db.session.commit()
+    response = web.post("/api/get-credit-balance", headers={"x-api-key": plain})
+    assert response.status_code == 200
+
+
+def test_safe_next_blocks_offsite_redirects(app_instance):
+    from app.views_auth import safe_next
+
+    assert (
+        safe_next("/oauth/authorize?client_id=a&x=1")
+        == "/oauth/authorize?client_id=a&x=1"
+    )
+    assert safe_next("https://evil.example.com") == "/app"
+    assert safe_next("//evil.example.com") == "/app"
+    assert safe_next("/\\evil.example.com") == "/app"
+    assert safe_next(None) == "/app"
