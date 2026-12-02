@@ -16,7 +16,6 @@
       <script src="../../_static/documentation_options.js?v=d29a5c0e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
       <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -25,173 +24,11 @@
 
 const initStyles = () => {
     const defaultStyle = document.createElement('style');
-    defaultStyle.textContent = `pre.mermaid {
-    /* Same as .mermaid-container > pre */
-    display: block;
-    width: 100%;
-}
-
-pre.mermaid > svg {
-    /* Same as .mermaid-container > pre > svg */
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}`;
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
     document.head.appendChild(defaultStyle);
 
     const fullscreenStyle = document.createElement('style');
-    fullscreenStyle.textContent = `.mermaid-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.mermaid-container > pre {
-    display: block;
-    width: 100%;
-}
-
-.mermaid-container > pre > svg {
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}
-
-.mermaid-fullscreen-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    color: #333;
-}
-
-.mermaid-fullscreen-btn:hover {
-    opacity: 100% !important;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-btn.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-btn.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal {
-    display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 95vw;
-    height: 100vh;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 9999;
-    padding: 20px;
-    overflow: auto;
-}
-
-.mermaid-fullscreen-modal.dark-theme {
-    background: rgba(0, 0, 0, 0.98);
-}
-
-.mermaid-fullscreen-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen {
-    position: relative;
-    width: 95vw;
-    height: 90vh;
-    max-width: 95vw;
-    max-height: 90vh;
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen.dark-theme {
-    background: #1a1a1a;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-}
-
-.mermaid-container-fullscreen pre.mermaid {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen .mermaid svg {
-    height: 100% !important;
-    width: 100% !important;
-    cursor: grab;
-}
-
-.mermaid-fullscreen-close {
-    position: fixed !important;
-    top: 20px !important;
-    right: 20px !important;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    font-size: 24px;
-    line-height: 1;
-    color: #333;
-}
-
-.mermaid-fullscreen-close:hover {
-    background: white;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-close.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-close.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
-    display: none !important;
-}`;
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
     document.head.appendChild(fullscreenStyle);
 }
 
@@ -236,6 +73,32 @@ let darkTheme = isDarkTheme();
 let modal = null;
 let modalContent = null;
 let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
 
 const runMermaid = async (rerun) => {
     console.log("Running mermaid diagrams, rerun =", rerun);
@@ -243,7 +106,15 @@ const runMermaid = async (rerun) => {
     let all_mermaids = document.querySelectorAll(".mermaid");
 
     if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
         all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
             if(!el.hasAttribute("data-original-code")) {
                 // store original code
                 // console.log(`Storing original code for first run: `, el.innerHTML);
@@ -260,42 +131,100 @@ const runMermaid = async (rerun) => {
                 el.setAttribute('data-original-code', el.innerHTML);
             }
         });
-        await mermaid.run();
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
     }
 
     all_mermaids = document.querySelectorAll(".mermaid");
-    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if ("False" === "True") {
-        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll("");
-            if(all_mermaids.length !== mermaids_processed.length) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
                 setTimeout(() => runMermaid(false), 200);
                 return;
-            } else if(svgs.size() !== mermaids_to_add_zoom) {
-                setTimeout(() => runMermaid(false), 200);
-                return;
-            } else {
-                svgs.each(function() {
-                    var svg = d3.select(this);
-                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
-                    var inner = svg.select("g");
-                    var zoom = d3.zoom().on("zoom", function(event) {
-                        inner.attr("transform", event.transform);
-                    });
-                    svg.call(zoom);
-                });
             }
+            addZoomToSvgs(svgs);
         }
-    } else if(all_mermaids.length !== mermaids_processed.length) {
+    } else if(mermaids_active.length !== mermaids_processed.length) {
         // Wait for mermaid to process all diagrams
         setTimeout(() => runMermaid(false), 200);
         return;
     }
 
     // Stop here if not adding fullscreen capability
-    if ("True" !== "True") return;
+    if (!true) return;
 
     if (modal !== null ) {
         // Destroy existing modal
@@ -318,7 +247,7 @@ const runMermaid = async (rerun) => {
     modalContent = modal.querySelector('.mermaid-container-fullscreen');
     const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
 
-    const closeModal = () => {
+    closeModal = () => {
         modal.classList.remove('active');
         modalContent.innerHTML = '';
         document.body.style.overflow = ''
@@ -329,12 +258,6 @@ const runMermaid = async (rerun) => {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-
     document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
         if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
             mermaidDiv.closest('.mermaid-fullscreen-modal')) {
@@ -354,8 +277,8 @@ const runMermaid = async (rerun) => {
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
         fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
-        fullscreenBtn.textContent = '⛶';
-        fullscreenBtn.style.opacity = '50%';
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
 
         // Calculate dynamic position based on diagram's margin and padding
         const diagramStyle = window.getComputedStyle(mermaidDiv);
@@ -367,7 +290,7 @@ const runMermaid = async (rerun) => {
         fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
 
         fullscreenBtn.addEventListener('click', () => {
-            previousScrollOffset = [window.scroll, window.scrollY];
+            previousScrollOffset = [window.scrollX, window.scrollY];
             const clone = mermaidDiv.cloneNode(true);
             modalContent.innerHTML = '';
             modalContent.appendChild(clone);
@@ -379,9 +302,9 @@ const runMermaid = async (rerun) => {
                 svg.style.width = '100%';
                 svg.style.height = 'auto';
                 svg.style.maxWidth = '100%';
-                svg.style.sdisplay = 'block';
+                svg.style.display = 'block';
 
-                if ("False" === "True") {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -404,8 +327,11 @@ const runMermaid = async (rerun) => {
     });
 };
 
+
+
 const load = async () => {
     initStyles();
+
 
     await runMermaid(true);
 
@@ -415,10 +341,8 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
             await mermaid.initialize(
-                {...JSON.parse(
-                    `{"startOnLoad": false}`
-                ),
-                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
                 }
             );
             await runMermaid(true);
@@ -443,10 +367,8 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
 mermaid.initialize(
-    {...JSON.parse(
-        `{"startOnLoad": false}`
-    ),
-    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
     }
 );
 
@@ -586,12 +508,12 @@ window.runMermaid = runMermaid;</script>
            <div itemprop="articleBody">
              
   <h1>Source code for app.views_auth</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Authentication views and routes for the Mail List Shield application.</span>
+<span></span><span class="sd">"""Authentication views and routes for the Mail List Shield application.</span>
 
 <span class="sd">This module defines the authentication-related routes including login,</span>
 <span class="sd">registration, logout, password reset, email confirmation, two-factor</span>
 <span class="sd">authentication, and Google OAuth integration.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="c1"># Python modules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
@@ -643,7 +565,7 @@ window.runMermaid = runMermaid;</script>
 
 <div class="viewcode-block" id="auth_bp">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.auth_bp">[docs]</a>
-<span class="n">auth_bp</span> <span class="o">=</span> <span class="n">Blueprint</span><span class="p">(</span><span class="s2">&quot;auth_bp&quot;</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span></div>
+<span class="n">auth_bp</span> <span class="o">=</span> <span class="n">Blueprint</span><span class="p">(</span><span class="s2">"auth_bp"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span></div>
 
 
 
@@ -651,7 +573,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="load_user">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.load_user">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">load_user</span><span class="p">(</span><span class="n">user_id</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Load a user from the database by ID.</span>
+<span class="w">    </span><span class="sd">"""Load a user from the database by ID.</span>
 
 <span class="sd">    This function is used by Flask-Login to reload the user object</span>
 <span class="sd">    from the user ID stored in the session.</span>
@@ -661,7 +583,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Users: The user object from the database corresponding to the user ID.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Users</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">user_id</span><span class="p">))</span></div>
 
 
@@ -670,80 +592,80 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="unauthorized_callback">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.unauthorized_callback">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">unauthorized_callback</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle unauthorized access to protected routes.</span>
+<span class="w">    </span><span class="sd">"""Handle unauthorized access to protected routes.</span>
 
 <span class="sd">    Redirects unauthenticated users to the login page with the</span>
 <span class="sd">    original destination preserved in the next parameter.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: Redirect to the login page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">&quot;/login?next=&quot;</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">)</span></div>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"/login?next="</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/logout&quot;</span><span class="p">)</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/logout"</span><span class="p">)</span>
 <div class="viewcode-block" id="logout">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.logout">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">logout</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Log out the current user and redirect to the login page.</span>
+<span class="w">    </span><span class="sd">"""Log out the current user and redirect to the login page.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: Redirect to the login page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="n">logout_user</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.login&quot;</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.login"</span><span class="p">))</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/register&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">&quot;10 per day&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/register"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">"10 per day"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
 <div class="viewcode-block" id="register">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.register">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">register</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the registration page.</span>
+<span class="w">    </span><span class="sd">"""The view function for the registration page.</span>
 
 <span class="sd">    Handles new user registration with reCAPTCHA verification.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The registration form or redirect to email confirmation.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="c1"># Don&#39;t allow logged in users here</span>
+    <span class="c1"># Don't allow logged in users here</span>
     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">:</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;You are already registered.&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">&quot;/app&quot;</span><span class="p">)</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"You are already registered."</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"/app"</span><span class="p">)</span>
 
     <span class="c1"># Declare the form</span>
     <span class="n">form</span> <span class="o">=</span> <span class="n">RegisterForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">)</span>
 
     <span class="n">success</span> <span class="o">=</span> <span class="kc">False</span>
 
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;GET&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-            <span class="s2">&quot;public/auth/register.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+            <span class="s2">"public/auth/register.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
         <span class="p">)</span>
 
     <span class="c1"># Check if both http method is POST, form is valid, and csrf token is valid</span>
     <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">validate_on_submit</span><span class="p">():</span>
         <span class="c1"># Verify reCAPTCHA</span>
-        <span class="n">recaptcha_response</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;g-recaptcha-response&quot;</span><span class="p">)</span>
+        <span class="n">recaptcha_response</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"g-recaptcha-response"</span><span class="p">)</span>
         <span class="n">recaptcha_verified</span> <span class="o">=</span> <span class="n">verify_recaptcha</span><span class="p">(</span><span class="n">recaptcha_response</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">remote_addr</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">recaptcha_verified</span><span class="p">:</span>
             <span class="n">flash</span><span class="p">(</span>
-                <span class="s1">&#39;Please check the box next to the phrase &quot;I</span><span class="se">\&#39;</span><span class="s1">m not a robot&quot;.&#39;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span>
+                <span class="s1">'Please check the box next to the phrase "I</span><span class="se">\'</span><span class="s1">m not a robot".'</span><span class="p">,</span> <span class="s2">"danger"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                <span class="s2">&quot;public/auth/register.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+                <span class="s2">"public/auth/register.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
             <span class="p">)</span>
 
         <span class="c1"># assign form data to variables</span>
-        <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
-        <span class="n">password</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
-        <span class="n">firstName</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;firstName&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
-        <span class="n">lastName</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;lastName&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
-        <span class="n">newsletter</span> <span class="o">=</span> <span class="s2">&quot;0&quot;</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;newsletter&quot;</span><span class="p">,</span> <span class="s2">&quot;0&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;0&quot;</span> <span class="k">else</span> <span class="s2">&quot;1&quot;</span>
+        <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="n">password</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="n">firstName</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"firstName"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="n">lastName</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"lastName"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="n">newsletter</span> <span class="o">=</span> <span class="s2">"0"</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"newsletter"</span><span class="p">,</span> <span class="s2">"0"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"0"</span> <span class="k">else</span> <span class="s2">"1"</span>
 
         <span class="c1"># Log current date</span>
         <span class="n">member_since</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
@@ -753,10 +675,10 @@ window.runMermaid = runMermaid;</script>
         <span class="n">user_by_email</span> <span class="o">=</span> <span class="n">Users</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">user_by_email</span><span class="p">:</span>
-            <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Error: User exists!&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+            <span class="n">flash</span><span class="p">(</span><span class="s2">"Error: User exists!"</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
 
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">pw_hash</span> <span class="o">=</span> <span class="n">bc</span><span class="o">.</span><span class="n">generate_password_hash</span><span class="p">(</span><span class="n">password</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf8&quot;</span><span class="p">)</span>
+            <span class="n">pw_hash</span> <span class="o">=</span> <span class="n">bc</span><span class="o">.</span><span class="n">generate_password_hash</span><span class="p">(</span><span class="n">password</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf8"</span><span class="p">)</span>
             <span class="n">tier_id</span> <span class="o">=</span> <span class="mi">1</span>
             <span class="n">email_confirmation_code</span> <span class="o">=</span> <span class="n">generate_n_digit_code</span><span class="p">(</span><span class="mi">6</span><span class="p">)</span>
 
@@ -776,50 +698,50 @@ window.runMermaid = runMermaid;</script>
             <span class="n">success</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Please make sure you fill all the required fields.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"Please make sure you fill all the required fields."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
 
     <span class="k">if</span> <span class="n">success</span><span class="p">:</span>
         <span class="n">login_user</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">remember</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="n">send_email_with_code</span><span class="p">(</span><span class="n">current_user</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.email_confirmation_by_code&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.email_confirmation_by_code"</span><span class="p">))</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-            <span class="s2">&quot;public/auth/register.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="n">success</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+            <span class="s2">"public/auth/register.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="n">success</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
         <span class="p">)</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/login&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">&quot;10 per day&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/login"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">"10 per day"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
 <div class="viewcode-block" id="login">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.login">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">login</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the login page.</span>
+<span class="w">    </span><span class="sd">"""The view function for the login page.</span>
 
 <span class="sd">    Handles user authentication with optional Google OAuth and reCAPTCHA.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The login form or redirect to dashboard/two-factor auth.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="c1"># Don&#39;t allow logged in users here</span>
+    <span class="c1"># Don't allow logged in users here</span>
     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">:</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;You are already logged in.&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">&quot;/app&quot;</span><span class="p">)</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"You are already logged in."</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"/app"</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;GET&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span><span class="p">:</span>
         <span class="c1"># If user came here with the login with Google button</span>
-        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;sso&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;google&quot;</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"sso"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"google"</span><span class="p">:</span>
             <span class="c1"># Single Sign On requests with Google</span>
             <span class="n">google_config</span> <span class="o">=</span> <span class="n">get_google_sso_config</span><span class="p">()</span>
-            <span class="n">endpoint</span> <span class="o">=</span> <span class="n">google_config</span><span class="p">[</span><span class="s2">&quot;authorization_endpoint&quot;</span><span class="p">]</span>
+            <span class="n">endpoint</span> <span class="o">=</span> <span class="n">google_config</span><span class="p">[</span><span class="s2">"authorization_endpoint"</span><span class="p">]</span>
 
             <span class="c1"># Preserve next url if it exists</span>
             <span class="n">request_uri</span> <span class="o">=</span> <span class="n">current_app</span><span class="o">.</span><span class="n">google_client</span><span class="o">.</span><span class="n">prepare_request_uri</span><span class="p">(</span>
                 <span class="n">endpoint</span><span class="p">,</span>
-                <span class="n">redirect_uri</span><span class="o">=</span><span class="s2">&quot;https://&quot;</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">host</span> <span class="o">+</span> <span class="s2">&quot;/login/callback/google&quot;</span><span class="p">,</span>
-                <span class="n">scope</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;openid&quot;</span><span class="p">,</span> <span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="s2">&quot;profile&quot;</span><span class="p">],</span>
-                <span class="n">state</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;next&quot;</span><span class="p">),</span>
+                <span class="n">redirect_uri</span><span class="o">=</span><span class="s2">"https://"</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">host</span> <span class="o">+</span> <span class="s2">"/login/callback/google"</span><span class="p">,</span>
+                <span class="n">scope</span><span class="o">=</span><span class="p">[</span><span class="s2">"openid"</span><span class="p">,</span> <span class="s2">"email"</span><span class="p">,</span> <span class="s2">"profile"</span><span class="p">],</span>
+                <span class="n">state</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"next"</span><span class="p">),</span>
             <span class="p">)</span>
 
             <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request_uri</span><span class="p">)</span>
@@ -830,31 +752,31 @@ window.runMermaid = runMermaid;</script>
     <span class="c1"># Check if both http method is POST, form is valid, and csrf token is valid</span>
     <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">validate_on_submit</span><span class="p">():</span>
         <span class="c1"># Verify reCAPTCHA</span>
-        <span class="n">recaptcha_response</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;g-recaptcha-response&quot;</span><span class="p">)</span>
+        <span class="n">recaptcha_response</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"g-recaptcha-response"</span><span class="p">)</span>
         <span class="n">recaptcha_verified</span> <span class="o">=</span> <span class="n">verify_recaptcha</span><span class="p">(</span><span class="n">recaptcha_response</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">remote_addr</span><span class="p">)</span>
 
         <span class="k">if</span> <span class="ow">not</span> <span class="n">recaptcha_verified</span><span class="p">:</span>
             <span class="n">flash</span><span class="p">(</span>
-                <span class="s1">&#39;Please check the box next to the phrase &quot;I</span><span class="se">\&#39;</span><span class="s1">m not a robot&quot;.&#39;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span>
+                <span class="s1">'Please check the box next to the phrase "I</span><span class="se">\'</span><span class="s1">m not a robot".'</span><span class="p">,</span> <span class="s2">"danger"</span>
             <span class="p">)</span>
             <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                <span class="s2">&quot;public/auth/login.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+                <span class="s2">"public/auth/login.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">success</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
             <span class="p">)</span>
 
         <span class="c1"># Assign form data to variables</span>
-        <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
-        <span class="n">password</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;password&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="n">password</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"password"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
 
         <span class="c1"># Filter User out of database through username</span>
         <span class="n">user</span> <span class="o">=</span> <span class="n">Users</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">user</span> <span class="ow">and</span> <span class="n">bc</span><span class="o">.</span><span class="n">check_password_hash</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">password</span><span class="p">,</span> <span class="n">password</span><span class="p">):</span>
             <span class="c1"># If the user have two factor auth enabled, redirect for that</span>
             <span class="k">if</span> <span class="n">user</span><span class="o">.</span><span class="n">totp_enabled</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
-                <span class="n">session</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span>
-                <span class="n">redirect_url</span> <span class="o">=</span> <span class="s2">&quot;/two-factor&quot;</span>
+                <span class="n">session</span><span class="p">[</span><span class="s2">"email"</span><span class="p">]</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">email</span>
+                <span class="n">redirect_url</span> <span class="o">=</span> <span class="s2">"/two-factor"</span>
 
-                <span class="k">if</span> <span class="s2">&quot;next&quot;</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">:</span>
-                    <span class="n">redirect_url</span> <span class="o">+=</span> <span class="s2">&quot;?next=&quot;</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;next&quot;</span><span class="p">]</span>
+                <span class="k">if</span> <span class="s2">"next"</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">:</span>
+                    <span class="n">redirect_url</span> <span class="o">+=</span> <span class="s2">"?next="</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">"next"</span><span class="p">]</span>
                 <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">redirect_url</span><span class="p">)</span>
 
             <span class="c1"># Otherwise log them in</span>
@@ -864,70 +786,70 @@ window.runMermaid = runMermaid;</script>
                     <span class="n">appTimezone</span>
                 <span class="p">)</span>
                 <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-                <span class="k">if</span> <span class="s2">&quot;next&quot;</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;next&quot;</span><span class="p">])</span>
+                <span class="k">if</span> <span class="s2">"next"</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">:</span>
+                    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">"next"</span><span class="p">])</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.private_index&quot;</span><span class="p">))</span>
+                    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.private_index"</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Incorrect username or password. Please try again.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+            <span class="n">flash</span><span class="p">(</span><span class="s2">"Incorrect username or password. Please try again."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
 
     <span class="c1"># Preserve next url the user was going before login redirect, if it exists</span>
-    <span class="nb">next</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;next&quot;</span><span class="p">]</span> <span class="k">if</span> <span class="s2">&quot;next&quot;</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span> <span class="k">else</span> <span class="s2">&quot;/app&quot;</span>
+    <span class="nb">next</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">"next"</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"next"</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span> <span class="k">else</span> <span class="s2">"/app"</span>
 
     <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-        <span class="s2">&quot;public/auth/login.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span> <span class="nb">next</span><span class="o">=</span><span class="nb">next</span>
+        <span class="s2">"public/auth/login.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span> <span class="nb">next</span><span class="o">=</span><span class="nb">next</span>
     <span class="p">)</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/two-factor&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">&quot;10 per day&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/two-factor"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">"10 per day"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
 <div class="viewcode-block" id="two_factor">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.two_factor">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">two_factor</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the two-factor authentication page.</span>
+<span class="w">    </span><span class="sd">"""The view function for the two-factor authentication page.</span>
 
 <span class="sd">    Verifies TOTP codes for users with two-factor authentication enabled.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The two-factor form or redirect to dashboard.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="c1"># Don&#39;t allow logged in users here</span>
+    <span class="c1"># Don't allow logged in users here</span>
     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">:</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;You are already logged in.&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">&quot;/app&quot;</span><span class="p">)</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"You are already logged in."</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"/app"</span><span class="p">)</span>
 
-    <span class="c1"># If the user isn&#39;t redirected with a successful login</span>
-    <span class="k">if</span> <span class="s2">&quot;email&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">session</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.login&quot;</span><span class="p">))</span>
+    <span class="c1"># If the user isn't redirected with a successful login</span>
+    <span class="k">if</span> <span class="s2">"email"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">session</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.login"</span><span class="p">))</span>
 
-    <span class="n">user</span> <span class="o">=</span> <span class="n">Users</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">session</span><span class="p">[</span><span class="s2">&quot;email&quot;</span><span class="p">])</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+    <span class="n">user</span> <span class="o">=</span> <span class="n">Users</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">session</span><span class="p">[</span><span class="s2">"email"</span><span class="p">])</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
 
-    <span class="c1"># This shouldn&#39;t happen but if it does:</span>
+    <span class="c1"># This shouldn't happen but if it does:</span>
     <span class="k">if</span> <span class="n">user</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Something went wrong during two factor authentication.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.login&quot;</span><span class="p">))</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"Something went wrong during two factor authentication."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.login"</span><span class="p">))</span>
 
     <span class="c1"># Declare the form</span>
     <span class="n">form</span> <span class="o">=</span> <span class="n">TwoFactorAuthenticationForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">)</span>
 
     <span class="c1"># If it is a GET request, just show the page</span>
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;GET&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-            <span class="s2">&quot;public/auth/two-factor-auth.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+            <span class="s2">"public/auth/two-factor-auth.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
         <span class="p">)</span>
 
     <span class="c1"># Check if both http method is POST, form is valid, and csrf token is valid</span>
     <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">validate_on_submit</span><span class="p">():</span>
-        <span class="n">entered_code</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span>
+        <span class="n">entered_code</span> <span class="o">=</span> <span class="s2">""</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
-                <span class="n">entered_code</span> <span class="o">+=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">[</span><span class="s2">&quot;code&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span>
+                <span class="n">entered_code</span> <span class="o">+=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">[</span><span class="s2">"code"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span>
         <span class="k">except</span><span class="p">:</span>
-            <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Please enter a valid code before submitting.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+            <span class="n">flash</span><span class="p">(</span><span class="s2">"Please enter a valid code before submitting."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                <span class="s2">&quot;public/auth/two-factor-auth.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+                <span class="s2">"public/auth/two-factor-auth.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
             <span class="p">)</span>
 
         <span class="n">codeMatched</span> <span class="o">=</span> <span class="n">user</span><span class="o">.</span><span class="n">totp_match</span><span class="p">(</span><span class="n">entered_code</span><span class="p">)</span>
@@ -935,43 +857,43 @@ window.runMermaid = runMermaid;</script>
             <span class="n">login_user</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
             <span class="n">current_user</span><span class="o">.</span><span class="n">last_login</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
             <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-            <span class="k">if</span> <span class="s2">&quot;next&quot;</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">&quot;next&quot;</span><span class="p">])</span>
+            <span class="k">if</span> <span class="s2">"next"</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="s2">"next"</span><span class="p">])</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.private_index&quot;</span><span class="p">))</span>
+                <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.private_index"</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;This code was not correct.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+            <span class="n">flash</span><span class="p">(</span><span class="s2">"This code was not correct."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                <span class="s2">&quot;public/auth/two-factor-auth.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+                <span class="s2">"public/auth/two-factor-auth.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
             <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Please enter a valid code before submitting.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"Please enter a valid code before submitting."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-            <span class="s2">&quot;public/auth/two-factor-auth.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+            <span class="s2">"public/auth/two-factor-auth.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
         <span class="p">)</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/email-confirmation&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/email-confirmation"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
 <div class="viewcode-block" id="email_confirmation_by_code">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.email_confirmation_by_code">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">email_confirmation_by_code</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the email verification page.</span>
+<span class="w">    </span><span class="sd">"""The view function for the email verification page.</span>
 
 <span class="sd">    Handles verification code entry and validation.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The email confirmation form or redirect to dashboard.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">codeMatched</span> <span class="o">=</span> <span class="kc">True</span>
 
     <span class="k">if</span> <span class="ow">not</span> <span class="n">current_user</span><span class="o">.</span><span class="n">is_authenticated</span><span class="p">:</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Please login before verifying your email address.&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">)</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"Please login before verifying your email address."</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span>
-            <span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.login&quot;</span><span class="p">)</span>
-            <span class="o">+</span> <span class="s2">&quot;?next=&quot;</span>
-            <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.email_confirmation_by_code&quot;</span><span class="p">)</span>
+            <span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.login"</span><span class="p">)</span>
+            <span class="o">+</span> <span class="s2">"?next="</span>
+            <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.email_confirmation_by_code"</span><span class="p">)</span>
         <span class="p">)</span>
     <span class="k">elif</span> <span class="n">current_user</span><span class="o">.</span><span class="n">email_confirmed</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="c1"># Verification code</span>
@@ -981,17 +903,17 @@ window.runMermaid = runMermaid;</script>
         <span class="n">form</span> <span class="o">=</span> <span class="n">EmailConfirmationForm</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">)</span>
 
         <span class="c1"># If it is a GET request, just show the page</span>
-        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;GET&quot;</span><span class="p">:</span>
-            <span class="k">if</span> <span class="s2">&quot;resend&quot;</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"resend"</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="p">:</span>
                 <span class="n">send_email_with_code</span><span class="p">(</span><span class="n">current_user</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                <span class="s2">&quot;public/auth/email-confirm.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+                <span class="s2">"public/auth/email-confirm.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
             <span class="p">)</span>
 
         <span class="c1"># Check if both http method is POST, form is valid, and csrf token is valid</span>
         <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">validate_on_submit</span><span class="p">():</span>
             <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
-                <span class="n">codeMatched</span> <span class="o">=</span> <span class="n">codeMatched</span> <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">[</span><span class="s2">&quot;code&quot;</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span> <span class="o">==</span> <span class="n">code</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">codeMatched</span> <span class="o">=</span> <span class="n">codeMatched</span> <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">[</span><span class="s2">"code"</span> <span class="o">+</span> <span class="nb">str</span><span class="p">(</span><span class="n">i</span><span class="p">)]</span> <span class="o">==</span> <span class="n">code</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
             <span class="k">if</span> <span class="n">codeMatched</span><span class="p">:</span>
                 <span class="c1"># Run the new user actions</span>
                 <span class="n">new_user_actions_for_email_confirmed</span><span class="p">(</span><span class="n">current_user</span><span class="p">)</span>
@@ -1002,84 +924,84 @@ window.runMermaid = runMermaid;</script>
 
                 <span class="c1"># Flash conformation</span>
                 <span class="n">flash</span><span class="p">(</span>
-                    <span class="s2">&quot;Thank you for confirming your email address!&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">&quot;success&quot;</span>
+                    <span class="s2">"Thank you for confirming your email address!"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"success"</span>
                 <span class="p">)</span>
 
-                <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.private_index&quot;</span><span class="p">))</span>
+                <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.private_index"</span><span class="p">))</span>
             <span class="k">else</span><span class="p">:</span>
-                <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;This code was not correct.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+                <span class="n">flash</span><span class="p">(</span><span class="s2">"This code was not correct."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
                 <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                    <span class="s2">&quot;public/auth/email-confirm.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+                    <span class="s2">"public/auth/email-confirm.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
                 <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Please enter a valid code before submitting.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+            <span class="n">flash</span><span class="p">(</span><span class="s2">"Please enter a valid code before submitting."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                <span class="s2">&quot;public/auth/email-confirm.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+                <span class="s2">"public/auth/email-confirm.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
             <span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Your email address is already confirmed.&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.private_index&quot;</span><span class="p">))</span></div>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"Your email address is already confirmed."</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.private_index"</span><span class="p">))</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/forgot-password&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">&quot;1 per day&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/forgot-password"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">"1 per day"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
 <div class="viewcode-block" id="password_reset">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.password_reset">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">password_reset</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the password reset page.</span>
+<span class="w">    </span><span class="sd">"""The view function for the password reset page.</span>
 
 <span class="sd">    Initiates the password reset process by sending a reset email.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The password reset form or redirect to confirmation page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Declare the form</span>
     <span class="n">form</span> <span class="o">=</span> <span class="n">ResetPassword</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;GET&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-            <span class="s2">&quot;public/auth/password-reset.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+            <span class="s2">"public/auth/password-reset.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
         <span class="p">)</span>
 
     <span class="c1"># Check if both http method is POST, form is valid, and csrf token is valid</span>
     <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">validate_on_submit</span><span class="p">():</span>
-        <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
+        <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">)</span>
         <span class="n">user</span> <span class="o">=</span> <span class="n">Users</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
 
         <span class="k">if</span> <span class="n">user</span><span class="p">:</span>
             <span class="n">send_email_to_reset_password</span><span class="p">(</span><span class="n">email</span><span class="p">)</span>
 
     <span class="c1">#  Whatever happens, redirect to the information page without telling what happened</span>
-    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.password_reset_requested&quot;</span><span class="p">))</span></div>
+    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.password_reset_requested"</span><span class="p">))</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/password-reset-requested&quot;</span><span class="p">)</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/password-reset-requested"</span><span class="p">)</span>
 <div class="viewcode-block" id="password_reset_requested">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.password_reset_requested">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">password_reset_requested</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the password reset requested page.</span>
+<span class="w">    </span><span class="sd">"""The view function for the password reset requested page.</span>
 
 <span class="sd">    Shows a confirmation message after a password reset request.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The password reset requested confirmation page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-        <span class="s2">&quot;public/auth/password-reset-requested.html&quot;</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+        <span class="s2">"public/auth/password-reset-requested.html"</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
     <span class="p">)</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/set-new-password&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">],</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;token&quot;</span><span class="p">:</span> <span class="s2">&quot;&quot;</span><span class="p">})</span>
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/set-new-password/&lt;token&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/set-new-password"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">],</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"token"</span><span class="p">:</span> <span class="s2">""</span><span class="p">})</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/set-new-password/&lt;token&gt;"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
 <div class="viewcode-block" id="set_new_password">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.set_new_password">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">set_new_password</span><span class="p">(</span><span class="n">token</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the set new password page.</span>
+<span class="w">    </span><span class="sd">"""The view function for the set new password page.</span>
 
 <span class="sd">    Validates the reset token and allows the user to set a new password.</span>
 
@@ -1088,11 +1010,11 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The new password form or redirect to login.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">ts</span> <span class="o">=</span> <span class="n">URLSafeTimedSerializer</span><span class="p">(</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;SECRET_KEY&quot;</span><span class="p">])</span>
-        <span class="n">email</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">salt</span><span class="o">=</span><span class="s2">&quot;recover-key&quot;</span><span class="p">,</span> <span class="n">max_age</span><span class="o">=</span><span class="mi">86400</span><span class="p">)</span>
+        <span class="n">ts</span> <span class="o">=</span> <span class="n">URLSafeTimedSerializer</span><span class="p">(</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"SECRET_KEY"</span><span class="p">])</span>
+        <span class="n">email</span> <span class="o">=</span> <span class="n">ts</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">token</span><span class="p">,</span> <span class="n">salt</span><span class="o">=</span><span class="s2">"recover-key"</span><span class="p">,</span> <span class="n">max_age</span><span class="o">=</span><span class="mi">86400</span><span class="p">)</span>
     <span class="k">except</span><span class="p">:</span>
         <span class="n">abort</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
 
@@ -1103,19 +1025,19 @@ window.runMermaid = runMermaid;</script>
     <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">validate_on_submit</span><span class="p">():</span>
         <span class="n">user</span> <span class="o">=</span> <span class="n">Users</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">email</span><span class="o">=</span><span class="n">email</span><span class="p">)</span><span class="o">.</span><span class="n">first_or_404</span><span class="p">()</span>
 
-        <span class="n">user</span><span class="o">.</span><span class="n">password</span> <span class="o">=</span> <span class="n">bc</span><span class="o">.</span><span class="n">generate_password_hash</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">password</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf8&quot;</span><span class="p">)</span>
+        <span class="n">user</span><span class="o">.</span><span class="n">password</span> <span class="o">=</span> <span class="n">bc</span><span class="o">.</span><span class="n">generate_password_hash</span><span class="p">(</span><span class="n">form</span><span class="o">.</span><span class="n">password</span><span class="o">.</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf8"</span><span class="p">)</span>
 
         <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>
         <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
 
         <span class="n">flash</span><span class="p">(</span>
-            <span class="s2">&quot;Your password has been reset successfully. Please login with your new password.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;info&quot;</span><span class="p">,</span>
+            <span class="s2">"Your password has been reset successfully. Please login with your new password."</span><span class="p">,</span>
+            <span class="s2">"info"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.login&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.login"</span><span class="p">))</span>
 
     <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-        <span class="s2">&quot;public/auth/new-password.html&quot;</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+        <span class="s2">"public/auth/new-password.html"</span><span class="p">,</span> <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
     <span class="p">)</span></div>
 
 
@@ -1123,57 +1045,57 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="get_google_sso_config">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.get_google_sso_config">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_google_sso_config</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Get the Google SSO configuration.</span>
+<span class="w">    </span><span class="sd">"""Get the Google SSO configuration.</span>
 
 <span class="sd">    Fetches the OpenID Connect discovery document from Google.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        dict: The Google SSO configuration including endpoints.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-        <span class="s2">&quot;https://accounts.google.com/.well-known/openid-configuration&quot;</span>
+        <span class="s2">"https://accounts.google.com/.well-known/openid-configuration"</span>
     <span class="p">)</span><span class="o">.</span><span class="n">json</span><span class="p">()</span></div>
 
 
 
-<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/login/callback/google&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@auth_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/login/callback/google"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
 <span class="nd">@csrf</span><span class="o">.</span><span class="n">exempt</span>
 <div class="viewcode-block" id="login_callback_google">
 <a class="viewcode-back" href="../../autoapi/app/views_auth/index.html#app.views_auth.login_callback_google">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">login_callback_google</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the Google login callback.</span>
+<span class="w">    </span><span class="sd">"""The view function for the Google login callback.</span>
 
 <span class="sd">    This is the page that Google redirects to after the Google authentication attempt.</span>
 <span class="sd">    Handles both existing users logging in and new user registration via Google OAuth.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: Redirect to dashboard or login page based on authentication result.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
-    <span class="c1"># Don&#39;t allow logged in users here</span>
+    <span class="c1"># Don't allow logged in users here</span>
     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">is_authenticated</span> <span class="ow">and</span> <span class="n">current_user</span><span class="o">.</span><span class="n">is_connected_google</span><span class="p">():</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;You are already logged in.&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">&quot;/app&quot;</span><span class="p">)</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"You are already logged in."</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"/app"</span><span class="p">)</span>
 
     <span class="c1"># Handling the case where the callback has an error arg</span>
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span>
-            <span class="s2">&quot;Error on callback, redirecting to login.</span><span class="se">\n</span><span class="s2">Error from Google: &quot;</span><span class="p">,</span>
-            <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;error&quot;</span><span class="p">),</span>
+            <span class="s2">"Error on callback, redirecting to login.</span><span class="se">\n</span><span class="s2">Error from Google: "</span><span class="p">,</span>
+            <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"error"</span><span class="p">),</span>
         <span class="p">)</span>
-        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Google authentication was not completed. Please try again.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">&quot;/login&quot;</span><span class="p">)</span>
+        <span class="n">flash</span><span class="p">(</span><span class="s2">"Google authentication was not completed. Please try again."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="s2">"/login"</span><span class="p">)</span>
 
     <span class="c1"># Get authorization code Google sent back to you</span>
-    <span class="n">code</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;code&quot;</span><span class="p">)</span>
+    <span class="n">code</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"code"</span><span class="p">)</span>
     <span class="n">google_config</span> <span class="o">=</span> <span class="n">get_google_sso_config</span><span class="p">()</span>
-    <span class="n">token_endpoint</span> <span class="o">=</span> <span class="n">google_config</span><span class="p">[</span><span class="s2">&quot;token_endpoint&quot;</span><span class="p">]</span>
+    <span class="n">token_endpoint</span> <span class="o">=</span> <span class="n">google_config</span><span class="p">[</span><span class="s2">"token_endpoint"</span><span class="p">]</span>
 
     <span class="c1"># Prepare and send a request to get tokens!</span>
     <span class="n">token_url</span><span class="p">,</span> <span class="n">headers</span><span class="p">,</span> <span class="n">body</span> <span class="o">=</span> <span class="n">current_app</span><span class="o">.</span><span class="n">google_client</span><span class="o">.</span><span class="n">prepare_token_request</span><span class="p">(</span>
         <span class="n">token_endpoint</span><span class="p">,</span>
-        <span class="n">authorization_response</span><span class="o">=</span><span class="s2">&quot;https://&quot;</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">host</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">full_path</span><span class="p">,</span>
-        <span class="n">redirect_url</span><span class="o">=</span><span class="s2">&quot;https://&quot;</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">host</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
+        <span class="n">authorization_response</span><span class="o">=</span><span class="s2">"https://"</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">host</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">full_path</span><span class="p">,</span>
+        <span class="n">redirect_url</span><span class="o">=</span><span class="s2">"https://"</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">host</span> <span class="o">+</span> <span class="n">request</span><span class="o">.</span><span class="n">path</span><span class="p">,</span>
         <span class="n">code</span><span class="o">=</span><span class="n">code</span><span class="p">,</span>
     <span class="p">)</span>
     <span class="n">token_response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span>
@@ -1181,8 +1103,8 @@ window.runMermaid = runMermaid;</script>
         <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span>
         <span class="n">data</span><span class="o">=</span><span class="n">body</span><span class="p">,</span>
         <span class="n">auth</span><span class="o">=</span><span class="p">(</span>
-            <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;GOOGLE_CLIENT_ID&quot;</span><span class="p">],</span>
-            <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;GOOGLE_CLIENT_SECRET&quot;</span><span class="p">],</span>
+            <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"GOOGLE_CLIENT_ID"</span><span class="p">],</span>
+            <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"GOOGLE_CLIENT_SECRET"</span><span class="p">],</span>
         <span class="p">),</span>
     <span class="p">)</span>
 
@@ -1191,20 +1113,20 @@ window.runMermaid = runMermaid;</script>
         <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">token_response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
     <span class="p">)</span>
 
-    <span class="n">userinfo_endpoint</span> <span class="o">=</span> <span class="n">google_config</span><span class="p">[</span><span class="s2">&quot;userinfo_endpoint&quot;</span><span class="p">]</span>
+    <span class="n">userinfo_endpoint</span> <span class="o">=</span> <span class="n">google_config</span><span class="p">[</span><span class="s2">"userinfo_endpoint"</span><span class="p">]</span>
     <span class="n">uri</span><span class="p">,</span> <span class="n">headers</span><span class="p">,</span> <span class="n">body</span> <span class="o">=</span> <span class="n">current_app</span><span class="o">.</span><span class="n">google_client</span><span class="o">.</span><span class="n">add_token</span><span class="p">(</span><span class="n">userinfo_endpoint</span><span class="p">)</span>
     <span class="n">userinfo_response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">uri</span><span class="p">,</span> <span class="n">headers</span><span class="o">=</span><span class="n">headers</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">body</span><span class="p">)</span>
 
     <span class="c1"># You want to make sure their email is verified.</span>
     <span class="c1"># The user authenticated with Google, authorized your</span>
-    <span class="c1"># app, and now you&#39;ve verified their email through Google!</span>
+    <span class="c1"># app, and now you've verified their email through Google!</span>
     <span class="n">user_info_json</span> <span class="o">=</span> <span class="n">userinfo_response</span><span class="o">.</span><span class="n">json</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">user_info_json</span><span class="p">[</span><span class="s2">&quot;email_verified&quot;</span><span class="p">]:</span>
-        <span class="n">google_user_email</span> <span class="o">=</span> <span class="n">user_info_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-        <span class="n">google_user_picture</span> <span class="o">=</span> <span class="n">user_info_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;picture&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-        <span class="n">google_user_given_name</span> <span class="o">=</span> <span class="n">user_info_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;given_name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
-        <span class="n">google_user_family_name</span> <span class="o">=</span> <span class="n">user_info_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;family_name&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">user_info_json</span><span class="p">[</span><span class="s2">"email_verified"</span><span class="p">]:</span>
+        <span class="n">google_user_email</span> <span class="o">=</span> <span class="n">user_info_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">google_user_picture</span> <span class="o">=</span> <span class="n">user_info_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"picture"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">google_user_given_name</span> <span class="o">=</span> <span class="n">user_info_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"given_name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+        <span class="n">google_user_family_name</span> <span class="o">=</span> <span class="n">user_info_json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"family_name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
 
         <span class="c1"># Is this email already registered?</span>
         <span class="c1"># Covers both the people signed up with email and the people logged in with social before</span>
@@ -1215,7 +1137,7 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">found_user</span><span class="o">.</span><span class="n">google_avatar_url</span> <span class="o">=</span> <span class="n">google_user_picture</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">found_user</span><span class="o">.</span><span class="n">email_confirmed</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                 <span class="n">found_user</span><span class="o">.</span><span class="n">email_confirmed</span> <span class="o">=</span> <span class="mi">1</span>
-                <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Your email address is verified!&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">&quot;success&quot;</span><span class="p">)</span>
+                <span class="n">flash</span><span class="p">(</span><span class="s2">"Your email address is verified!"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"success"</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">found_user</span><span class="o">.</span><span class="n">firstName</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">found_user</span><span class="o">.</span><span class="n">firstName</span> <span class="o">=</span> <span class="n">google_user_given_name</span>
             <span class="k">if</span> <span class="n">found_user</span><span class="o">.</span><span class="n">lastName</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
@@ -1230,13 +1152,13 @@ window.runMermaid = runMermaid;</script>
             <span class="n">current_user</span><span class="o">.</span><span class="n">last_login</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
             <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
-            <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Logged in with Google successfully!&quot;</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">&quot;success&quot;</span><span class="p">)</span>
+            <span class="n">flash</span><span class="p">(</span><span class="s2">"Logged in with Google successfully!"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"success"</span><span class="p">)</span>
 
-        <span class="c1"># If we didn&#39;t have a record for this user</span>
+        <span class="c1"># If we didn't have a record for this user</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="c1"># Assign them a random password</span>
             <span class="n">letter_set</span> <span class="o">=</span> <span class="n">string</span><span class="o">.</span><span class="n">ascii_lowercase</span>
-            <span class="n">random_password</span> <span class="o">=</span> <span class="s2">&quot;&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">letter_set</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
+            <span class="n">random_password</span> <span class="o">=</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">choice</span><span class="p">(</span><span class="n">letter_set</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">16</span><span class="p">))</span>
 
             <span class="c1"># Log current date</span>
             <span class="n">member_since</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">tzinfo</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
@@ -1245,7 +1167,7 @@ window.runMermaid = runMermaid;</script>
             <span class="c1"># Register them as new user</span>
             <span class="n">new_user</span> <span class="o">=</span> <span class="n">Users</span><span class="p">(</span>
                 <span class="n">email</span><span class="o">=</span><span class="n">google_user_email</span><span class="p">,</span>
-                <span class="n">password</span><span class="o">=</span><span class="n">bc</span><span class="o">.</span><span class="n">generate_password_hash</span><span class="p">(</span><span class="n">random_password</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf8&quot;</span><span class="p">),</span>
+                <span class="n">password</span><span class="o">=</span><span class="n">bc</span><span class="o">.</span><span class="n">generate_password_hash</span><span class="p">(</span><span class="n">random_password</span><span class="p">)</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf8"</span><span class="p">),</span>
                 <span class="n">tier_id</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>
                 <span class="n">firstName</span><span class="o">=</span><span class="n">google_user_given_name</span><span class="p">,</span>
                 <span class="n">lastName</span><span class="o">=</span><span class="n">google_user_family_name</span><span class="p">,</span>
@@ -1269,19 +1191,19 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
             <span class="n">flash</span><span class="p">(</span>
-                <span class="s2">&quot;Your account is created successfully.&quot;</span><span class="p">,</span>
-                <span class="n">category</span><span class="o">=</span><span class="s2">&quot;success&quot;</span><span class="p">,</span>
+                <span class="s2">"Your account is created successfully."</span><span class="p">,</span>
+                <span class="n">category</span><span class="o">=</span><span class="s2">"success"</span><span class="p">,</span>
             <span class="p">)</span>
 
         <span class="c1"># We preserved the next page to go to after login in the oauth state earlier, reading it back here</span>
-        <span class="nb">next</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;state&quot;</span><span class="p">,</span> <span class="s2">&quot;/app&quot;</span><span class="p">)</span>
+        <span class="nb">next</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"state"</span><span class="p">,</span> <span class="s2">"/app"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="nb">next</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="n">flash</span><span class="p">(</span>
-            <span class="s2">&quot;Your Google email not available or not verified by Google. Please set up your Google email first or try using a different email address.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;danger&quot;</span><span class="p">,</span>
+            <span class="s2">"Your Google email not available or not verified by Google. Please set up your Google email first or try using a different email address."</span><span class="p">,</span>
+            <span class="s2">"danger"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.login&quot;</span><span class="p">))</span></div>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.login"</span><span class="p">))</span></div>
 
 </pre></div>
 

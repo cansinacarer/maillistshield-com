@@ -16,7 +16,6 @@
       <script src="../../_static/documentation_options.js?v=d29a5c0e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
       <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -25,173 +24,11 @@
 
 const initStyles = () => {
     const defaultStyle = document.createElement('style');
-    defaultStyle.textContent = `pre.mermaid {
-    /* Same as .mermaid-container > pre */
-    display: block;
-    width: 100%;
-}
-
-pre.mermaid > svg {
-    /* Same as .mermaid-container > pre > svg */
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}`;
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
     document.head.appendChild(defaultStyle);
 
     const fullscreenStyle = document.createElement('style');
-    fullscreenStyle.textContent = `.mermaid-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.mermaid-container > pre {
-    display: block;
-    width: 100%;
-}
-
-.mermaid-container > pre > svg {
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}
-
-.mermaid-fullscreen-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    color: #333;
-}
-
-.mermaid-fullscreen-btn:hover {
-    opacity: 100% !important;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-btn.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-btn.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal {
-    display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 95vw;
-    height: 100vh;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 9999;
-    padding: 20px;
-    overflow: auto;
-}
-
-.mermaid-fullscreen-modal.dark-theme {
-    background: rgba(0, 0, 0, 0.98);
-}
-
-.mermaid-fullscreen-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen {
-    position: relative;
-    width: 95vw;
-    height: 90vh;
-    max-width: 95vw;
-    max-height: 90vh;
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen.dark-theme {
-    background: #1a1a1a;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-}
-
-.mermaid-container-fullscreen pre.mermaid {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen .mermaid svg {
-    height: 100% !important;
-    width: 100% !important;
-    cursor: grab;
-}
-
-.mermaid-fullscreen-close {
-    position: fixed !important;
-    top: 20px !important;
-    right: 20px !important;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    font-size: 24px;
-    line-height: 1;
-    color: #333;
-}
-
-.mermaid-fullscreen-close:hover {
-    background: white;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-close.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-close.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
-    display: none !important;
-}`;
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
     document.head.appendChild(fullscreenStyle);
 }
 
@@ -236,6 +73,32 @@ let darkTheme = isDarkTheme();
 let modal = null;
 let modalContent = null;
 let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
 
 const runMermaid = async (rerun) => {
     console.log("Running mermaid diagrams, rerun =", rerun);
@@ -243,7 +106,15 @@ const runMermaid = async (rerun) => {
     let all_mermaids = document.querySelectorAll(".mermaid");
 
     if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
         all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
             if(!el.hasAttribute("data-original-code")) {
                 // store original code
                 // console.log(`Storing original code for first run: `, el.innerHTML);
@@ -260,42 +131,100 @@ const runMermaid = async (rerun) => {
                 el.setAttribute('data-original-code', el.innerHTML);
             }
         });
-        await mermaid.run();
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
     }
 
     all_mermaids = document.querySelectorAll(".mermaid");
-    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if ("False" === "True") {
-        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll("");
-            if(all_mermaids.length !== mermaids_processed.length) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
                 setTimeout(() => runMermaid(false), 200);
                 return;
-            } else if(svgs.size() !== mermaids_to_add_zoom) {
-                setTimeout(() => runMermaid(false), 200);
-                return;
-            } else {
-                svgs.each(function() {
-                    var svg = d3.select(this);
-                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
-                    var inner = svg.select("g");
-                    var zoom = d3.zoom().on("zoom", function(event) {
-                        inner.attr("transform", event.transform);
-                    });
-                    svg.call(zoom);
-                });
             }
+            addZoomToSvgs(svgs);
         }
-    } else if(all_mermaids.length !== mermaids_processed.length) {
+    } else if(mermaids_active.length !== mermaids_processed.length) {
         // Wait for mermaid to process all diagrams
         setTimeout(() => runMermaid(false), 200);
         return;
     }
 
     // Stop here if not adding fullscreen capability
-    if ("True" !== "True") return;
+    if (!true) return;
 
     if (modal !== null ) {
         // Destroy existing modal
@@ -318,7 +247,7 @@ const runMermaid = async (rerun) => {
     modalContent = modal.querySelector('.mermaid-container-fullscreen');
     const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
 
-    const closeModal = () => {
+    closeModal = () => {
         modal.classList.remove('active');
         modalContent.innerHTML = '';
         document.body.style.overflow = ''
@@ -329,12 +258,6 @@ const runMermaid = async (rerun) => {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-
     document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
         if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
             mermaidDiv.closest('.mermaid-fullscreen-modal')) {
@@ -354,8 +277,8 @@ const runMermaid = async (rerun) => {
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
         fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
-        fullscreenBtn.textContent = '⛶';
-        fullscreenBtn.style.opacity = '50%';
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
 
         // Calculate dynamic position based on diagram's margin and padding
         const diagramStyle = window.getComputedStyle(mermaidDiv);
@@ -367,7 +290,7 @@ const runMermaid = async (rerun) => {
         fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
 
         fullscreenBtn.addEventListener('click', () => {
-            previousScrollOffset = [window.scroll, window.scrollY];
+            previousScrollOffset = [window.scrollX, window.scrollY];
             const clone = mermaidDiv.cloneNode(true);
             modalContent.innerHTML = '';
             modalContent.appendChild(clone);
@@ -379,9 +302,9 @@ const runMermaid = async (rerun) => {
                 svg.style.width = '100%';
                 svg.style.height = 'auto';
                 svg.style.maxWidth = '100%';
-                svg.style.sdisplay = 'block';
+                svg.style.display = 'block';
 
-                if ("False" === "True") {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -404,8 +327,11 @@ const runMermaid = async (rerun) => {
     });
 };
 
+
+
 const load = async () => {
     initStyles();
+
 
     await runMermaid(true);
 
@@ -415,10 +341,8 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
             await mermaid.initialize(
-                {...JSON.parse(
-                    `{"startOnLoad": false}`
-                ),
-                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
                 }
             );
             await runMermaid(true);
@@ -443,10 +367,8 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
 mermaid.initialize(
-    {...JSON.parse(
-        `{"startOnLoad": false}`
-    ),
-    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
     }
 );
 
@@ -586,12 +508,12 @@ window.runMermaid = runMermaid;</script>
            <div itemprop="articleBody">
              
   <h1>Source code for app.views</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Public views and routes for the Mail List Shield application.</span>
+<span></span><span class="sd">"""Public views and routes for the Mail List Shield application.</span>
 
 <span class="sd">This module defines the public-facing routes including the landing page,</span>
 <span class="sd">email validation endpoints, and error handlers. It also configures</span>
 <span class="sd">rate limiting for the application.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_template</span><span class="p">,</span> <span class="n">request</span><span class="p">,</span> <span class="n">Blueprint</span><span class="p">,</span> <span class="n">current_app</span><span class="p">,</span> <span class="n">Response</span><span class="p">,</span> <span class="n">jsonify</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">flask_login</span><span class="w"> </span><span class="kn">import</span> <span class="n">login_required</span><span class="p">,</span> <span class="n">current_user</span>
@@ -608,7 +530,7 @@ window.runMermaid = runMermaid;</script>
 <span class="c1"># Create a Blueprint</span>
 <div class="viewcode-block" id="public_bp">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.public_bp">[docs]</a>
-<span class="n">public_bp</span> <span class="o">=</span> <span class="n">Blueprint</span><span class="p">(</span><span class="s2">&quot;public_bp&quot;</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span></div>
+<span class="n">public_bp</span> <span class="o">=</span> <span class="n">Blueprint</span><span class="p">(</span><span class="s2">"public_bp"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span></div>
 
 
 
@@ -618,7 +540,7 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="load_user">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.load_user">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">load_user</span><span class="p">(</span><span class="n">user_id</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Load a user from the database by ID.</span>
+<span class="w">    </span><span class="sd">"""Load a user from the database by ID.</span>
 
 <span class="sd">    This callback is used by Flask-Login to reload the user object</span>
 <span class="sd">    from the user ID stored in the session.</span>
@@ -628,7 +550,7 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Users: The user object, or None if not found.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Users</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">user_id</span><span class="p">))</span></div>
 
 
@@ -637,15 +559,15 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="forbidden_error">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.forbidden_error">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">forbidden_error</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle 403 Forbidden errors.</span>
+<span class="w">    </span><span class="sd">"""Handle 403 Forbidden errors.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        e: The exception that triggered the error.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple: Error page response and status code.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 403: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 403: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">403</span><span class="p">)</span></div>
 
 
@@ -654,15 +576,15 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="not_found_error">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.not_found_error">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">not_found_error</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle 404 Not Found errors.</span>
+<span class="w">    </span><span class="sd">"""Handle 404 Not Found errors.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        e: The exception that triggered the error.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple: Error page response and status code.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 404: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 404: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span></div>
 
 
@@ -671,15 +593,15 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="method_not_allowed_error">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.method_not_allowed_error">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">method_not_allowed_error</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle 405 Method Not Allowed errors.</span>
+<span class="w">    </span><span class="sd">"""Handle 405 Method Not Allowed errors.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        e: The exception that triggered the error.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple: Error page response and status code.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 405: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 405: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">405</span><span class="p">)</span></div>
 
 
@@ -688,15 +610,15 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="rate_limited">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.rate_limited">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">rate_limited</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle 429 Too Many Requests errors.</span>
+<span class="w">    </span><span class="sd">"""Handle 429 Too Many Requests errors.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        e: The exception that triggered the error.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple: Error page response and status code.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 429: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 429: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">429</span><span class="p">)</span></div>
 
 
@@ -705,15 +627,15 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="server_error">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.server_error">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">server_error</span><span class="p">(</span><span class="n">e</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle 500 Internal Server errors.</span>
+<span class="w">    </span><span class="sd">"""Handle 500 Internal Server errors.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        e: The exception that triggered the error.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        tuple: Error page response and status code.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="sd">    """</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span></div>
 
 
@@ -724,7 +646,7 @@ window.runMermaid = runMermaid;</script>
 <span class="n">limiter</span> <span class="o">=</span> <span class="n">Limiter</span><span class="p">(</span>
     <span class="n">get_remote_address</span><span class="p">,</span>
     <span class="n">app</span><span class="o">=</span><span class="n">current_app</span><span class="p">,</span>
-    <span class="n">default_limits</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;200 per minute&quot;</span><span class="p">,</span> <span class="s2">&quot;400 per hour&quot;</span><span class="p">],</span>
+    <span class="n">default_limits</span><span class="o">=</span><span class="p">[</span><span class="s2">"200 per minute"</span><span class="p">,</span> <span class="s2">"400 per hour"</span><span class="p">],</span>
     <span class="n">on_breach</span><span class="o">=</span><span class="n">rate_limited</span><span class="p">,</span>
 <span class="p">)</span></div>
 
@@ -733,97 +655,97 @@ window.runMermaid = runMermaid;</script>
 <div class="viewcode-block" id="is_user_logged_in">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.is_user_logged_in">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">is_user_logged_in</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Check if the current user is authenticated.</span>
+<span class="w">    </span><span class="sd">"""Check if the current user is authenticated.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        bool: True if the user is logged in, False otherwise.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">current_user</span><span class="o">.</span><span class="n">is_authenticated</span></div>
 
 
 
 <span class="c1"># Serve favicon in the default route some clients expect</span>
-<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/favicon.ico&quot;</span><span class="p">)</span>
+<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/favicon.ico"</span><span class="p">)</span>
 <div class="viewcode-block" id="favicon">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.favicon">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">favicon</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Serve the favicon.ico file.</span>
+<span class="w">    </span><span class="sd">"""Serve the favicon.ico file.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The favicon file from static assets.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
-    <span class="k">return</span> <span class="n">current_app</span><span class="o">.</span><span class="n">send_static_file</span><span class="p">(</span><span class="s2">&quot;media/favicon.ico&quot;</span><span class="p">)</span></div>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">current_app</span><span class="o">.</span><span class="n">send_static_file</span><span class="p">(</span><span class="s2">"media/favicon.ico"</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/robots.txt&quot;</span><span class="p">)</span>
+<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/robots.txt"</span><span class="p">)</span>
 <div class="viewcode-block" id="robots">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.robots">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">robots</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Serve the robots.txt file for web crawlers.</span>
+<span class="w">    </span><span class="sd">"""Serve the robots.txt file for web crawlers.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: A text response with crawler directives.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Response</span><span class="p">(</span>
-        <span class="s2">&quot;User-agent: *</span><span class="se">\n</span><span class="s2">Allow: /&quot;</span><span class="p">,</span>
-        <span class="n">mimetype</span><span class="o">=</span><span class="s2">&quot;text/plain&quot;</span><span class="p">,</span>
+        <span class="s2">"User-agent: *</span><span class="se">\n</span><span class="s2">Allow: /"</span><span class="p">,</span>
+        <span class="n">mimetype</span><span class="o">=</span><span class="s2">"text/plain"</span><span class="p">,</span>
     <span class="p">)</span></div>
 
 
 
-<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/validate-file&quot;</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;upload&quot;</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/validate-file/&lt;path&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/validate-file"</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"upload"</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/validate-file/&lt;path&gt;"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
 <span class="nd">@login_required</span>
-<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">&quot;40 per day&quot;</span><span class="p">)</span>
+<span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span><span class="s2">"40 per day"</span><span class="p">)</span>
 <div class="viewcode-block" id="validate_file">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.validate_file">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">validate_file</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Handle batch file validation uploads and job creation.</span>
+<span class="w">    </span><span class="sd">"""Handle batch file validation uploads and job creation.</span>
 
 <span class="sd">    Provides endpoints for getting signed upload URLs and recording</span>
 <span class="sd">    batch job details after file upload.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path: The sub-path determining the action:</span>
-<span class="sd">            - &#39;getSignedRequest&#39;: Returns a signed URL for file upload.</span>
-<span class="sd">            - &#39;recordBatchFileDetails&#39;: Records job details after upload.</span>
+<span class="sd">            - 'getSignedRequest': Returns a signed URL for file upload.</span>
+<span class="sd">            - 'recordBatchFileDetails': Records job details after upload.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: JSON response with signed URL or job confirmation.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">match</span> <span class="n">path</span><span class="p">:</span>
         <span class="c1"># Authorize front end to upload to the bucket</span>
-        <span class="k">case</span> <span class="s2">&quot;getSignedRequest&quot;</span><span class="p">:</span>
+        <span class="k">case</span> <span class="s2">"getSignedRequest"</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">generate_upload_link_validation_file</span><span class="p">(</span>
-                <span class="n">current_user</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;file_type&quot;</span><span class="p">),</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;file&quot;</span><span class="p">)</span>
+                <span class="n">current_user</span><span class="p">,</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"file_type"</span><span class="p">),</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"file"</span><span class="p">)</span>
             <span class="p">)</span>
         <span class="c1"># Create a job record after file is uploaded</span>
-        <span class="k">case</span> <span class="s2">&quot;recordBatchFileDetails&quot;</span><span class="p">:</span>
+        <span class="k">case</span> <span class="s2">"recordBatchFileDetails"</span><span class="p">:</span>
             <span class="n">job</span> <span class="o">=</span> <span class="n">BatchJobs</span><span class="p">(</span>
                 <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span>
-                <span class="n">uploaded_file</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;file&quot;</span><span class="p">),</span>
-                <span class="n">email_column</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;email-column&quot;</span><span class="p">),</span>
-                <span class="n">original_file_name</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;original-file-name&quot;</span><span class="p">),</span>
-                <span class="n">header_row</span><span class="o">=</span><span class="mi">1</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;headers&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;true&quot;</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
+                <span class="n">uploaded_file</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"file"</span><span class="p">),</span>
+                <span class="n">email_column</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email-column"</span><span class="p">),</span>
+                <span class="n">original_file_name</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"original-file-name"</span><span class="p">),</span>
+                <span class="n">header_row</span><span class="o">=</span><span class="mi">1</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"headers"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"true"</span> <span class="k">else</span> <span class="mi">0</span><span class="p">,</span>
             <span class="p">)</span>
             <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
             <span class="n">db</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">commit</span><span class="p">()</span>
-            <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="s2">&quot;Job is recorded&quot;</span><span class="p">})</span>
+            <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">"success"</span><span class="p">:</span> <span class="s2">"Job is recorded"</span><span class="p">})</span>
 
-    <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="s2">&quot;File upload failed&quot;</span><span class="p">}),</span> <span class="mi">500</span></div>
+    <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">"error"</span><span class="p">:</span> <span class="s2">"File upload failed"</span><span class="p">}),</span> <span class="mi">500</span></div>
 
 
 
-<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/validate&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/validate"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
 <span class="nd">@limiter</span><span class="o">.</span><span class="n">limit</span><span class="p">(</span>
-    <span class="s2">&quot;5 per day&quot;</span><span class="p">,</span>
+    <span class="s2">"5 per day"</span><span class="p">,</span>
     <span class="n">exempt_when</span><span class="o">=</span><span class="n">is_user_logged_in</span><span class="p">,</span>
 <span class="p">)</span>
 <div class="viewcode-block" id="validate">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.validate">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">():</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Validate a single email address.</span>
+<span class="w">    </span><span class="sd">"""Validate a single email address.</span>
 
 <span class="sd">    Processes email validation requests from the web interface.</span>
 <span class="sd">    Anonymous users are limited to 5 validations per day.</span>
@@ -835,9 +757,9 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">            - 402: Insufficient credits.</span>
 <span class="sd">            - 403: Email not confirmed.</span>
 <span class="sd">            - 500: Server error.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="c1"># Grab the email from the request</span>
-    <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;email&quot;</span><span class="p">)</span>
+    <span class="n">email</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"email"</span><span class="p">)</span>
 
     <span class="c1"># Process the validation request</span>
     <span class="c1"># At this point, the user is either logged in and has credits,</span>
@@ -848,47 +770,47 @@ window.runMermaid = runMermaid;</script>
             <span class="c1"># If user is logged in, use their credits</span>
             <span class="k">if</span> <span class="n">is_user_logged_in</span><span class="p">():</span>
                 <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">email_confirmed</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">403</span>
+                    <span class="k">return</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">403</span>
 
                 <span class="c1"># Deduct credits from the user</span>
                 <span class="c1"># We waited until here to ensure we are delivering a result before deducting a credit</span>
                 <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">credits</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
                     <span class="n">current_user</span><span class="o">.</span><span class="n">deduct_credits</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">402</span>
+                    <span class="k">return</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">402</span>
 
             <span class="c1"># Return the response from the worker</span>
             <span class="k">return</span> <span class="n">response</span><span class="p">,</span> <span class="mi">200</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;Validation response from the worker is None&quot;</span><span class="p">)</span>
-            <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">500</span>
+            <span class="nb">print</span><span class="p">(</span><span class="s2">"Validation response from the worker is None"</span><span class="p">)</span>
+            <span class="k">return</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">500</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Validation request failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-        <span class="k">return</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="mi">500</span></div>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Validation request failed: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">500</span></div>
 
 
 
-<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;index&quot;</span><span class="p">})</span>
-<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/&lt;path:path&gt;&quot;</span><span class="p">)</span>
+<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"index"</span><span class="p">})</span>
+<span class="nd">@public_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/&lt;path:path&gt;"</span><span class="p">)</span>
 <div class="viewcode-block" id="index">
 <a class="viewcode-back" href="../../autoapi/app/views/index.html#app.views.index">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">index</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Serve the index page or dynamically route for other pages with existing templates.</span>
+<span class="w">    </span><span class="sd">"""Serve the index page or dynamically route for other pages with existing templates.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path (str): The path to the requested page.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The rendered HTML template for the requested page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># Serve the file (if exists) from app/templates/public/PATH.html</span>
         <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;public/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html&quot;</span><span class="p">,</span>
+            <span class="sa">f</span><span class="s2">"public/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html"</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
             <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span>
             <span class="n">MLS_FREE_CREDITS_FOR_NEW_ACCOUNTS</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span>
-                <span class="s2">&quot;MLS_FREE_CREDITS_FOR_NEW_ACCOUNTS&quot;</span>
+                <span class="s2">"MLS_FREE_CREDITS_FOR_NEW_ACCOUNTS"</span>
             <span class="p">],</span>
         <span class="p">)</span>
 
@@ -896,7 +818,7 @@ window.runMermaid = runMermaid;</script>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
 
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span></div>
 
 </pre></div>

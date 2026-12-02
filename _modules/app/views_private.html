@@ -16,7 +16,6 @@
       <script src="../../_static/documentation_options.js?v=d29a5c0e"></script>
       <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
       <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
-      <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
       <script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.12.1/dist/mermaid.esm.min.mjs";
 
 
@@ -25,173 +24,11 @@
 
 const initStyles = () => {
     const defaultStyle = document.createElement('style');
-    defaultStyle.textContent = `pre.mermaid {
-    /* Same as .mermaid-container > pre */
-    display: block;
-    width: 100%;
-}
-
-pre.mermaid > svg {
-    /* Same as .mermaid-container > pre > svg */
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}`;
+    defaultStyle.textContent = "pre.mermaid {\n    /* Same as .mermaid-container > pre */\n    display: block;\n    width: 100%;\n}\n\npre.mermaid > svg {\n    /* Same as .mermaid-container > pre > svg */\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}";
     document.head.appendChild(defaultStyle);
 
     const fullscreenStyle = document.createElement('style');
-    fullscreenStyle.textContent = `.mermaid-container {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-}
-
-.mermaid-container > pre {
-    display: block;
-    width: 100%;
-}
-
-.mermaid-container > pre > svg {
-    height: 500px;
-    width: 100%;
-    max-width: 100% !important;
-}
-
-.mermaid-fullscreen-btn {
-    width: 28px;
-    height: 28px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.3);
-    border-radius: 4px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
-    font-size: 14px;
-    line-height: 1;
-    padding: 0;
-    color: #333;
-}
-
-.mermaid-fullscreen-btn:hover {
-    opacity: 100% !important;
-    background: rgba(255, 255, 255, 1);
-    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-btn.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-btn.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal {
-    display: none;
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 95vw;
-    height: 100vh;
-    background: rgba(255, 255, 255, 0.98);
-    z-index: 9999;
-    padding: 20px;
-    overflow: auto;
-}
-
-.mermaid-fullscreen-modal.dark-theme {
-    background: rgba(0, 0, 0, 0.98);
-}
-
-.mermaid-fullscreen-modal.active {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen {
-    position: relative;
-    width: 95vw;
-    height: 90vh;
-    max-width: 95vw;
-    max-height: 90vh;
-    background: white;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-    overflow: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen.dark-theme {
-    background: #1a1a1a;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
-}
-
-.mermaid-container-fullscreen pre.mermaid {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.mermaid-container-fullscreen .mermaid svg {
-    height: 100% !important;
-    width: 100% !important;
-    cursor: grab;
-}
-
-.mermaid-fullscreen-close {
-    position: fixed !important;
-    top: 20px !important;
-    right: 20px !important;
-    width: 40px;
-    height: 40px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    cursor: pointer;
-    z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-    transition: all 0.2s;
-    font-size: 24px;
-    line-height: 1;
-    color: #333;
-}
-
-.mermaid-fullscreen-close:hover {
-    background: white;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
-    transform: scale(1.1);
-}
-
-.mermaid-fullscreen-close.dark-theme {
-    background: rgba(50, 50, 50, 0.95);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
-}
-
-.mermaid-fullscreen-close.dark-theme:hover {
-    background: rgba(60, 60, 60, 1);
-    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);
-}
-
-.mermaid-fullscreen-modal .mermaid-fullscreen-btn {
-    display: none !important;
-}`;
+    fullscreenStyle.textContent = ".mermaid-container {\n    position: relative;\n    display: flex;\n    flex-direction: row;\n    width: 100%;\n}\n\n.mermaid-container > pre {\n    display: block;\n    width: 100%;\n}\n\n.mermaid-container > pre > svg {\n    height: 500px;\n    width: 100%;\n    max-width: 100% !important;\n}\n\n.mermaid-fullscreen-btn {\n    position: absolute;\n    width: 28px;\n    height: 28px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.3);\n    border-radius: 4px;\n    cursor: pointer;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: all 0.2s;\n    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);\n    font-size: 14px;\n    line-height: 1;\n    padding: 0;\n    color: #333;\n}\n\n.mermaid-fullscreen-btn:hover {\n    opacity: 100% !important;\n    background: rgba(255, 255, 255, 1);\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-btn.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.3);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-btn.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 3px 10px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal {\n    display: none;\n    position: fixed !important;\n    top: 0 !important;\n    left: 0 !important;\n    width: 95vw;\n    height: 100vh;\n    background: rgba(255, 255, 255, 0.98);\n    z-index: 9999;\n    padding: 20px;\n    overflow: auto;\n}\n\n.mermaid-fullscreen-modal.dark-theme {\n    background: rgba(0, 0, 0, 0.98);\n}\n\n.mermaid-fullscreen-modal.active {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen {\n    position: relative;\n    width: 95vw;\n    height: 90vh;\n    max-width: 95vw;\n    max-height: 90vh;\n    background: white;\n    border-radius: 8px;\n    padding: 20px;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);\n    overflow: auto;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen.dark-theme {\n    background: #1a1a1a;\n    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);\n}\n\n.mermaid-container-fullscreen pre.mermaid {\n    width: 100%;\n    height: 100%;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n}\n\n.mermaid-container-fullscreen .mermaid svg {\n    height: 100% !important;\n    width: 100% !important;\n    cursor: grab;\n}\n\n.mermaid-fullscreen-close {\n    position: fixed !important;\n    top: 20px !important;\n    right: 20px !important;\n    width: 40px;\n    height: 40px;\n    background: rgba(255, 255, 255, 0.95);\n    border: 1px solid rgba(0, 0, 0, 0.2);\n    border-radius: 50%;\n    cursor: pointer;\n    z-index: 10000;\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);\n    transition: all 0.2s;\n    font-size: 24px;\n    line-height: 1;\n    color: #333;\n}\n\n.mermaid-fullscreen-close:hover {\n    background: white;\n    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);\n    transform: scale(1.1);\n}\n\n.mermaid-fullscreen-close.dark-theme {\n    background: rgba(50, 50, 50, 0.95);\n    border: 1px solid rgba(255, 255, 255, 0.2);\n    color: #e0e0e0;\n}\n\n.mermaid-fullscreen-close.dark-theme:hover {\n    background: rgba(60, 60, 60, 1);\n    box-shadow: 0 6px 16px rgba(255, 255, 255, 0.2);\n}\n\n.mermaid-fullscreen-modal .mermaid-fullscreen-btn {\n    display: none !important;\n}";
     document.head.appendChild(fullscreenStyle);
 }
 
@@ -236,6 +73,32 @@ let darkTheme = isDarkTheme();
 let modal = null;
 let modalContent = null;
 let previousScrollOffset = [window.scrollX, window.scrollY];
+let _lazyObserver = null;
+let _renderQueue = Promise.resolve();
+let closeModal = () => {};
+
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal?.classList.contains('active')) {
+        closeModal();
+    }
+});
+
+// Apply d3 zoom to each SVG. Idempotent: an SVG already wrapped is skipped,
+// so this is safe to call both for the initial batch and for diagrams that
+// render lazily once they become visible.
+const addZoomToSvgs = (svgs) => {
+    svgs.each(function() {
+        if (this.getAttribute('data-zoom-applied') === 'true') return;
+        var svg = d3.select(this);
+        svg.html("<g class='wrapper'>" + svg.html() + "</g>");
+        var inner = svg.select("g");
+        var zoom = d3.zoom().on("zoom", function(event) {
+            inner.attr("transform", event.transform);
+        });
+        svg.call(zoom);
+        this.setAttribute('data-zoom-applied', 'true');
+    });
+};
 
 const runMermaid = async (rerun) => {
     console.log("Running mermaid diagrams, rerun =", rerun);
@@ -243,7 +106,15 @@ const runMermaid = async (rerun) => {
     let all_mermaids = document.querySelectorAll(".mermaid");
 
     if (rerun) {
+        // Disconnect any previous lazy rendering observer
+        if (_lazyObserver) {
+            _lazyObserver.disconnect();
+            _lazyObserver = null;
+        }
+
         all_mermaids.forEach((el) => {
+            el.removeAttribute('data-mermaid-deferred');
+            el.removeAttribute('data-mermaid-render-failed');
             if(!el.hasAttribute("data-original-code")) {
                 // store original code
                 // console.log(`Storing original code for first run: `, el.innerHTML);
@@ -260,42 +131,100 @@ const runMermaid = async (rerun) => {
                 el.setAttribute('data-original-code', el.innerHTML);
             }
         });
-        await mermaid.run();
+
+        // Separate visible and hidden elements. Mermaid's layout engine measures
+        // text dimensions via the DOM, which fails for elements hidden by a parent
+        // (e.g., Reveal.js non-active slides, sphinx-design unopened tabs),
+        // producing broken SVGs. Render visible elements now, defer hidden ones.
+        const visible = [];
+        const hidden = [];
+        all_mermaids.forEach((el) => {
+            // offsetParent is null for display:none ancestors.
+            // getClientRects().length > 0 catches position:fixed elements
+            // (which also have null offsetParent but are still visible).
+            if (el.offsetParent !== null || el.getClientRects().length > 0) {
+                visible.push(el);
+            } else {
+                hidden.push(el);
+                el.setAttribute('data-mermaid-deferred', 'true');
+            }
+        });
+
+        if (visible.length > 0) {
+            try {
+                await mermaid.run({ nodes: visible });
+            } catch (e) {
+                console.error("Mermaid rendering failed:", e);
+            }
+        }
+
+        // Lazily render hidden elements when they become visible.
+        // Uses a promise chain (_renderQueue) to serialize rendering,
+        // since IntersectionObserver may report multiple entries at once
+        // and mermaid.run() is not safe to call concurrently.
+        if (hidden.length > 0) {
+            if (typeof IntersectionObserver === 'undefined') {
+                console.warn("IntersectionObserver not available; hidden mermaid diagrams will not render.");
+            } else {
+                _renderQueue = Promise.resolve();
+                _lazyObserver = new IntersectionObserver((entries) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting && entry.target.getAttribute("data-processed") !== "true") {
+                            _lazyObserver.unobserve(entry.target);
+                            const el = entry.target;
+                            _renderQueue = _renderQueue.then(async () => {
+                                try {
+                                    await mermaid.run({ nodes: [el] });
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    // Apply zoom to the now-rendered diagram, matching
+                                    // the decoration visible diagrams receive.
+                                    if (false) {
+                                        addZoomToSvgs(d3.selectAll("").select(function() {
+                                            return this.querySelector("svg");
+                                        }));
+                                    }
+                                } catch (e) {
+                                    console.error("Mermaid deferred rendering failed:", e);
+                                    el.removeAttribute('data-mermaid-deferred');
+                                    el.setAttribute('data-mermaid-render-failed', 'true');
+                                }
+                            });
+                        }
+                    }
+                });
+                hidden.forEach((el) => _lazyObserver.observe(el));
+            }
+        }
     }
 
     all_mermaids = document.querySelectorAll(".mermaid");
-    const mermaids_processed = document.querySelectorAll(".mermaid[data-processed='true']");
+    // Exclude deferred (hidden) and render-failed elements from completion checks
+    const mermaids_active = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])");
+    const mermaids_processed = document.querySelectorAll(".mermaid:not([data-mermaid-deferred]):not([data-mermaid-render-failed])[data-processed='true']");
 
-    if ("False" === "True") {
-        const mermaids_to_add_zoom = -1 === -1 ? all_mermaids.length : -1;
+    if (false) {
+        const mermaids_to_add_zoom = 0 === -1 ? mermaids_active.length : 0;
         if(mermaids_to_add_zoom > 0) {
-            var svgs = d3.selectAll("");
-            if(all_mermaids.length !== mermaids_processed.length) {
+            var svgs = d3.selectAll("").select(function() {
+                return this.querySelector("svg");
+            });
+            // Wait until every active (visible) diagram has rendered. Deferred
+            // diagrams are excluded, so a fixed d3_node_count that counts a
+            // hidden diagram no longer loops forever waiting for its SVG.
+            if(mermaids_active.length !== mermaids_processed.length) {
                 setTimeout(() => runMermaid(false), 200);
                 return;
-            } else if(svgs.size() !== mermaids_to_add_zoom) {
-                setTimeout(() => runMermaid(false), 200);
-                return;
-            } else {
-                svgs.each(function() {
-                    var svg = d3.select(this);
-                    svg.html("<g class='wrapper'>" + svg.html() + "</g>");
-                    var inner = svg.select("g");
-                    var zoom = d3.zoom().on("zoom", function(event) {
-                        inner.attr("transform", event.transform);
-                    });
-                    svg.call(zoom);
-                });
             }
+            addZoomToSvgs(svgs);
         }
-    } else if(all_mermaids.length !== mermaids_processed.length) {
+    } else if(mermaids_active.length !== mermaids_processed.length) {
         // Wait for mermaid to process all diagrams
         setTimeout(() => runMermaid(false), 200);
         return;
     }
 
     // Stop here if not adding fullscreen capability
-    if ("True" !== "True") return;
+    if (!true) return;
 
     if (modal !== null ) {
         // Destroy existing modal
@@ -318,7 +247,7 @@ const runMermaid = async (rerun) => {
     modalContent = modal.querySelector('.mermaid-container-fullscreen');
     const closeBtn = modal.querySelector('.mermaid-fullscreen-close');
 
-    const closeModal = () => {
+    closeModal = () => {
         modal.classList.remove('active');
         modalContent.innerHTML = '';
         document.body.style.overflow = ''
@@ -329,12 +258,6 @@ const runMermaid = async (rerun) => {
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
     });
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            closeModal();
-        }
-    });
-
     document.querySelectorAll('.mermaid').forEach((mermaidDiv) => {
         if (mermaidDiv.parentNode.classList.contains('mermaid-container') ||
             mermaidDiv.closest('.mermaid-fullscreen-modal')) {
@@ -354,8 +277,8 @@ const runMermaid = async (rerun) => {
         const fullscreenBtn = document.createElement('button');
         fullscreenBtn.className = 'mermaid-fullscreen-btn' + (darkTheme ? ' dark-theme' : '');
         fullscreenBtn.setAttribute('aria-label', 'View diagram in fullscreen');
-        fullscreenBtn.textContent = '⛶';
-        fullscreenBtn.style.opacity = '50%';
+        fullscreenBtn.textContent = "\u26f6";
+        fullscreenBtn.style.opacity = "50%";
 
         // Calculate dynamic position based on diagram's margin and padding
         const diagramStyle = window.getComputedStyle(mermaidDiv);
@@ -367,7 +290,7 @@ const runMermaid = async (rerun) => {
         fullscreenBtn.style.right = `${marginRight + paddingRight + 4}px`;
 
         fullscreenBtn.addEventListener('click', () => {
-            previousScrollOffset = [window.scroll, window.scrollY];
+            previousScrollOffset = [window.scrollX, window.scrollY];
             const clone = mermaidDiv.cloneNode(true);
             modalContent.innerHTML = '';
             modalContent.appendChild(clone);
@@ -379,9 +302,9 @@ const runMermaid = async (rerun) => {
                 svg.style.width = '100%';
                 svg.style.height = 'auto';
                 svg.style.maxWidth = '100%';
-                svg.style.sdisplay = 'block';
+                svg.style.display = 'block';
 
-                if ("False" === "True") {
+                if (false) {
                     setTimeout(() => {
                         const g = svg.querySelector('g');
                         if (g) {
@@ -404,8 +327,11 @@ const runMermaid = async (rerun) => {
     });
 };
 
+
+
 const load = async () => {
     initStyles();
+
 
     await runMermaid(true);
 
@@ -415,10 +341,8 @@ const load = async () => {
             darkTheme = newDarkTheme;
             console.log("Theme change detected, re-running mermaid with", darkTheme ? "dark" : "default", "theme");
             await mermaid.initialize(
-                {...JSON.parse(
-                    `{"startOnLoad": false}`
-                ),
-                ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+                {...{"startOnLoad": false},
+                ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
                 }
             );
             await runMermaid(true);
@@ -443,10 +367,8 @@ const load = async () => {
 
 console.log("Initializing mermaid with", darkTheme ? "dark" : "default", "theme");
 mermaid.initialize(
-    {...JSON.parse(
-        `{"startOnLoad": false}`
-    ),
-    ...{ darkMode: darkTheme, theme: darkTheme ? 'dark' : 'default' },
+    {...{"startOnLoad": false},
+    ...{ darkMode: darkTheme, theme: darkTheme ? "dark" : "default" },
     }
 );
 
@@ -586,12 +508,12 @@ window.runMermaid = runMermaid;</script>
            <div itemprop="articleBody">
              
   <h1>Source code for app.views_private</h1><div class="highlight"><pre>
-<span></span><span class="sd">&quot;&quot;&quot;Private views and routes for authenticated users.</span>
+<span></span><span class="sd">"""Private views and routes for authenticated users.</span>
 
 <span class="sd">This module defines the routes that require authentication, including</span>
 <span class="sd">the user dashboard, billing, account settings, API key management,</span>
 <span class="sd">admin pages, and webhook endpoints.</span>
-<span class="sd">&quot;&quot;&quot;</span>
+<span class="sd">"""</span>
 
 <span class="c1"># Flask modules</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">flask</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -625,19 +547,19 @@ window.runMermaid = runMermaid;</script>
 <span class="c1"># Instantiate the Blueprint</span>
 <div class="viewcode-block" id="private_bp">
 <a class="viewcode-back" href="../../autoapi/app/views_private/index.html#app.views_private.private_bp">[docs]</a>
-<span class="n">private_bp</span> <span class="o">=</span> <span class="n">Blueprint</span><span class="p">(</span><span class="s2">&quot;private_bp&quot;</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span></div>
+<span class="n">private_bp</span> <span class="o">=</span> <span class="n">Blueprint</span><span class="p">(</span><span class="s2">"private_bp"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/download-results/&lt;jobuid&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/download-results/&lt;jobuid&gt;"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">])</span>
 <div class="viewcode-block" id="download_results">
 <a class="viewcode-back" href="../../autoapi/app/views_private/index.html#app.views_private.download_results">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">download_results</span><span class="p">(</span><span class="n">jobuid</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function that serves the batch validation result files.</span>
+<span class="w">    </span><span class="sd">"""The view function that serves the batch validation result files.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        jobuid (str): The part of the requested endpoint after /download-results/.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># If no jobuid is provided, return 404</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">jobuid</span><span class="p">:</span>
@@ -654,13 +576,13 @@ window.runMermaid = runMermaid;</script>
         <span class="o">.</span><span class="n">first</span><span class="p">()</span>
     <span class="p">)</span>
 
-    <span class="c1"># If the jobuid provided doesn&#39;t belong to the current user,</span>
-    <span class="c1"># return 404, not 403 because I don&#39;t want to let them know of a match</span>
+    <span class="c1"># If the jobuid provided doesn't belong to the current user,</span>
+    <span class="c1"># return 404, not 403 because I don't want to let them know of a match</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">job</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
 
-    <span class="c1"># If the job is not completed or doesn&#39;t have a results file, return 404</span>
-    <span class="k">if</span> <span class="n">job</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">&quot;file_completed&quot;</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">job</span><span class="o">.</span><span class="n">results_file</span><span class="p">:</span>
+    <span class="c1"># If the job is not completed or doesn't have a results file, return 404</span>
+    <span class="k">if</span> <span class="n">job</span><span class="o">.</span><span class="n">status</span> <span class="o">!=</span> <span class="s2">"file_completed"</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">job</span><span class="o">.</span><span class="n">results_file</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
 
     <span class="c1"># Generate a pre-signed download link for the results file</span>
@@ -669,20 +591,20 @@ window.runMermaid = runMermaid;</script>
         <span class="k">if</span> <span class="n">download_link</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">download_link</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Job with id </span><span class="si">{</span><span class="n">job</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> doesn&#39;t have a results file to download.&quot;</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Job with id </span><span class="si">{</span><span class="n">job</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> doesn't have a results file to download."</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error generating the download link for job with id </span><span class="si">{</span><span class="n">job</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error generating the download link for job with id </span><span class="si">{</span><span class="n">job</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/webhook/&lt;path&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/webhook/&lt;path&gt;"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"POST"</span><span class="p">])</span>
 <span class="nd">@csrf</span><span class="o">.</span><span class="n">exempt</span>
 <div class="viewcode-block" id="webhook">
 <a class="viewcode-back" href="../../autoapi/app/views_private/index.html#app.views_private.webhook">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">webhook</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the webhook endpoint.</span>
+<span class="w">    </span><span class="sd">"""The view function for the webhook endpoint.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path (str): The part of the requested endpoint after /webhook/.</span>
@@ -693,17 +615,17 @@ window.runMermaid = runMermaid;</script>
 <span class="sd">    Note:</span>
 <span class="sd">        Webhook endpoints for external services to give us updates.</span>
 <span class="sd">        Currently, this endpoint is used to receive webhook events from Stripe.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="k">match</span> <span class="n">path</span><span class="p">:</span>
             <span class="c1"># The endpoint where stripe sends the webhook events</span>
-            <span class="k">case</span> <span class="s2">&quot;stripe&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"stripe"</span><span class="p">:</span>
                 <span class="c1"># Verify that the incoming request is from Stripe</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">event</span> <span class="o">=</span> <span class="n">stripe</span><span class="o">.</span><span class="n">webhook</span><span class="o">.</span><span class="n">Webhook</span><span class="o">.</span><span class="n">construct_event</span><span class="p">(</span>
-                        <span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">&quot;utf-8&quot;</span><span class="p">),</span>
-                        <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;Stripe-Signature&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-                        <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;STRIPE_WEBHOOK_SECRET&quot;</span><span class="p">],</span>
+                        <span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">),</span>
+                        <span class="n">request</span><span class="o">.</span><span class="n">headers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Stripe-Signature"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+                        <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"STRIPE_WEBHOOK_SECRET"</span><span class="p">],</span>
                     <span class="p">)</span>
                     <span class="n">handle_stripe_event</span><span class="p">(</span><span class="n">event</span><span class="p">)</span>
 
@@ -712,86 +634,86 @@ window.runMermaid = runMermaid;</script>
 
                 <span class="k">except</span> <span class="n">stripe</span><span class="o">.</span><span class="n">error</span><span class="o">.</span><span class="n">SignatureVerificationError</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span>
-                        <span class="s2">&quot;Requests with invalid signature are hitting the stripe webhook!&quot;</span>
+                        <span class="s2">"Requests with invalid signature are hitting the stripe webhook!"</span>
                     <span class="p">)</span>
                     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span>
 
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="nb">print</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;Unhandled error while processing Stripe webhook request: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="sa">f</span><span class="s2">"Unhandled error while processing Stripe webhook request: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
                     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span>
 
                 <span class="c1"># Return a response to acknowledge the receipt of the event</span>
                 <span class="k">finally</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="s2">&quot;success=True&quot;</span><span class="p">),</span> <span class="mi">200</span>
+                    <span class="k">return</span> <span class="n">jsonify</span><span class="p">(</span><span class="s2">"success=True"</span><span class="p">),</span> <span class="mi">200</span>
 
             <span class="c1"># Non-existent webhook path</span>
             <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
 
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error when processing a webhook request: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error when processing a webhook request: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api-keys&quot;</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;api-keys&quot;</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/api-keys/&lt;path&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/api-keys"</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"api-keys"</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/api-keys/&lt;path&gt;"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
 <span class="nd">@login_required</span>
 <div class="viewcode-block" id="api_keys">
 <a class="viewcode-back" href="../../autoapi/app/views_private/index.html#app.views_private.api_keys">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">api_keys</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the page for managing API keys.</span>
+<span class="w">    </span><span class="sd">"""The view function for the page for managing API keys.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        path: The sub-path for API key actions (&#39;create&#39;, &#39;revoke&#39;, or &#39;api-keys&#39;).</span>
+<span class="sd">        path: The sub-path for API key actions ('create', 'revoke', or 'api-keys').</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The rendered template or JSON response for the action.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Redirect to email confirmation</span>
     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">email_confirmed</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">flash</span><span class="p">(</span>
-            <span class="s2">&quot;Please confirm your email address first by entering the confirmation code we have emailed you.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;error&quot;</span><span class="p">,</span>
+            <span class="s2">"Please confirm your email address first by entering the confirmation code we have emailed you."</span><span class="p">,</span>
+            <span class="s2">"error"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.email_confirmation_by_code&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.email_confirmation_by_code"</span><span class="p">))</span>
 
     <span class="c1"># Declare the API key creation form</span>
     <span class="n">form</span> <span class="o">=</span> <span class="n">CreateAPIKeyForm</span><span class="p">()</span>
 
-    <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">&quot;api-keys&quot;</span> <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;GET&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"api-keys"</span> <span class="ow">and</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"GET"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-            <span class="s2">&quot;private/api_keys/api_keys.html&quot;</span><span class="p">,</span>
+            <span class="s2">"private/api_keys/api_keys.html"</span><span class="p">,</span>
             <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span>
             <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span>
             <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
             <span class="n">new_key</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
         <span class="p">)</span>
 
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;POST&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span><span class="p">:</span>
         <span class="c1"># Handle the POST requests to create or revoke endpoints</span>
         <span class="k">match</span> <span class="n">path</span><span class="p">:</span>
-            <span class="k">case</span> <span class="s2">&quot;revoke&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"revoke"</span><span class="p">:</span>
                 <span class="c1"># Check if request has JSON data</span>
                 <span class="k">if</span> <span class="ow">not</span> <span class="n">request</span><span class="o">.</span><span class="n">is_json</span><span class="p">:</span>
                     <span class="k">return</span> <span class="p">(</span>
                         <span class="n">jsonify</span><span class="p">(</span>
                             <span class="p">{</span>
-                                <span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                                <span class="s2">&quot;message&quot;</span><span class="p">:</span> <span class="s2">&quot;Content-Type must be application/json&quot;</span><span class="p">,</span>
+                                <span class="s2">"success"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                                <span class="s2">"message"</span><span class="p">:</span> <span class="s2">"Content-Type must be application/json"</span><span class="p">,</span>
                             <span class="p">}</span>
                         <span class="p">),</span>
                         <span class="mi">400</span><span class="p">,</span>
                     <span class="p">)</span>
 
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="n">key_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;key_id&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+                    <span class="n">key_id</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">json</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"key_id"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
                     <span class="k">if</span> <span class="ow">not</span> <span class="n">key_id</span><span class="p">:</span>
                         <span class="k">return</span> <span class="p">(</span>
-                            <span class="n">jsonify</span><span class="p">({</span><span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="s2">&quot;Invalid key ID&quot;</span><span class="p">}),</span>
+                            <span class="n">jsonify</span><span class="p">({</span><span class="s2">"success"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Invalid key ID"</span><span class="p">}),</span>
                             <span class="mi">400</span><span class="p">,</span>
                         <span class="p">)</span>
 
@@ -803,8 +725,8 @@ window.runMermaid = runMermaid;</script>
                         <span class="k">return</span> <span class="p">(</span>
                             <span class="n">jsonify</span><span class="p">(</span>
                                 <span class="p">{</span>
-                                    <span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
-                                    <span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="s2">&quot;API key not found or already revoked&quot;</span><span class="p">,</span>
+                                    <span class="s2">"success"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+                                    <span class="s2">"error"</span><span class="p">:</span> <span class="s2">"API key not found or already revoked"</span><span class="p">,</span>
                                 <span class="p">}</span>
                             <span class="p">),</span>
                             <span class="mi">404</span><span class="p">,</span>
@@ -813,15 +735,15 @@ window.runMermaid = runMermaid;</script>
                     <span class="n">api_key</span><span class="o">.</span><span class="n">is_active</span> <span class="o">=</span> <span class="kc">False</span>
                     <span class="n">api_key</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
-                    <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">}),</span> <span class="mi">200</span>
+                    <span class="k">return</span> <span class="n">jsonify</span><span class="p">({</span><span class="s2">"success"</span><span class="p">:</span> <span class="kc">True</span><span class="p">}),</span> <span class="mi">200</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error revoking API key: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error revoking API key: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                     <span class="k">return</span> <span class="p">(</span>
-                        <span class="n">jsonify</span><span class="p">({</span><span class="s2">&quot;success&quot;</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">&quot;error&quot;</span><span class="p">:</span> <span class="s2">&quot;Internal server error&quot;</span><span class="p">}),</span>
+                        <span class="n">jsonify</span><span class="p">({</span><span class="s2">"success"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"error"</span><span class="p">:</span> <span class="s2">"Internal server error"</span><span class="p">}),</span>
                         <span class="mi">500</span><span class="p">,</span>
                     <span class="p">)</span>
 
-            <span class="k">case</span> <span class="s2">&quot;create&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"create"</span><span class="p">:</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="c1"># Generate a new API key and its hash</span>
                     <span class="n">new_key</span><span class="p">,</span> <span class="n">key_hash</span> <span class="o">=</span> <span class="n">generate_api_key_and_hash</span><span class="p">()</span>
@@ -832,173 +754,173 @@ window.runMermaid = runMermaid;</script>
                     <span class="n">api_key</span> <span class="o">=</span> <span class="n">APIKeys</span><span class="p">(</span>
                         <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span>
                         <span class="n">key_hash</span><span class="o">=</span><span class="n">key_hash</span><span class="p">,</span>
-                        <span class="n">label</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;label&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
+                        <span class="n">label</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"label"</span><span class="p">,</span> <span class="kc">None</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span><span class="p">),</span>
                         <span class="n">expires_at</span><span class="o">=</span><span class="n">expires_at</span><span class="p">,</span>
                     <span class="p">)</span>
                     <span class="n">api_key</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
                     <span class="n">flash</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;New API key created successfully. Please save the API key now, as it won&#39;t be shown again: </span><span class="si">{</span><span class="n">new_key</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;success&quot;</span><span class="p">,</span>
+                        <span class="sa">f</span><span class="s2">"New API key created successfully. Please save the API key now, as it won't be shown again: </span><span class="si">{</span><span class="n">new_key</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+                        <span class="s2">"success"</span><span class="p">,</span>
                     <span class="p">)</span>
                     <span class="n">flash</span><span class="p">(</span>
-                        <span class="s2">&quot;If you lose your API key, please revoke it below and create a new one.&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;info&quot;</span><span class="p">,</span>
+                        <span class="s2">"If you lose your API key, please revoke it below and create a new one."</span><span class="p">,</span>
+                        <span class="s2">"info"</span><span class="p">,</span>
                     <span class="p">)</span>
-                    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.api_keys&quot;</span><span class="p">))</span>
+                    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.api_keys"</span><span class="p">))</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error creating a new API key: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error creating a new API key: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                     <span class="n">flash</span><span class="p">(</span>
-                        <span class="s2">&quot;An error occurred while creating a new API key. Please try again later.&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;danger&quot;</span><span class="p">,</span>
+                        <span class="s2">"An error occurred while creating a new API key. Please try again later."</span><span class="p">,</span>
+                        <span class="s2">"danger"</span><span class="p">,</span>
                     <span class="p">)</span>
-                    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.api_keys&quot;</span><span class="p">))</span>
+                    <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.api_keys"</span><span class="p">))</span>
 
-    <span class="c1"># If the path doesn&#39;t match any known routes, return 404</span>
+    <span class="c1"># If the path doesn't match any known routes, return 404</span>
     <span class="c1"># This catches both GET and POST requests with unknown paths</span>
     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/billing&quot;</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;billing&quot;</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/billing/&lt;path&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/billing"</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"billing"</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/billing/&lt;path&gt;"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
 <span class="nd">@login_required</span>
 <div class="viewcode-block" id="billing">
 <a class="viewcode-back" href="../../autoapi/app/views_private/index.html#app.views_private.billing">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">billing</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the billing pages&#39; routing.</span>
+<span class="w">    </span><span class="sd">"""The view function for the billing pages' routing.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path (str): The part of the requested endpoint after /billing/.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The rendered template for the requested billing page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Redirect to email confirmation</span>
     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">email_confirmed</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">flash</span><span class="p">(</span>
-            <span class="s2">&quot;Please confirm your email address first by entering the confirmation code we have emailed you.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;error&quot;</span><span class="p">,</span>
+            <span class="s2">"Please confirm your email address first by entering the confirmation code we have emailed you."</span><span class="p">,</span>
+            <span class="s2">"error"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.email_confirmation_by_code&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.email_confirmation_by_code"</span><span class="p">))</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="k">match</span> <span class="n">path</span><span class="p">:</span>
-            <span class="k">case</span> <span class="s2">&quot;success&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"success"</span><span class="p">:</span>
                 <span class="c1"># This is only informational, we process the membership change with the webhook events</span>
-                <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Your payment has been successful.&quot;</span><span class="p">,</span> <span class="s2">&quot;success&quot;</span><span class="p">)</span>
+                <span class="n">flash</span><span class="p">(</span><span class="s2">"Your payment has been successful."</span><span class="p">,</span> <span class="s2">"success"</span><span class="p">)</span>
                 <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span>
                     <span class="n">url_for</span><span class="p">(</span>
-                        <span class="s2">&quot;private_bp.billing&quot;</span><span class="p">,</span>
+                        <span class="s2">"private_bp.billing"</span><span class="p">,</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
 
-            <span class="k">case</span> <span class="s2">&quot;cancel&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"cancel"</span><span class="p">:</span>
                 <span class="c1"># This is only informational, we process the membership change with the webhook events</span>
-                <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Your payment has been canceled.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+                <span class="n">flash</span><span class="p">(</span><span class="s2">"Your payment has been canceled."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
                 <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span>
                     <span class="n">url_for</span><span class="p">(</span>
-                        <span class="s2">&quot;private_bp.billing&quot;</span><span class="p">,</span>
+                        <span class="s2">"private_bp.billing"</span><span class="p">,</span>
                     <span class="p">)</span>
                 <span class="p">)</span>
 
             <span class="c1"># Redirect to the Stripe for purchase</span>
-            <span class="k">case</span> <span class="s2">&quot;purchase-credits&quot;</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">!=</span> <span class="s2">&quot;POST&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"purchase-credits"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">!=</span> <span class="s2">"POST"</span><span class="p">:</span>
                     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span>
 
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="c1"># If the user doesn&#39;t have a stripe_customer_id, create a new customer</span>
+                    <span class="c1"># If the user doesn't have a stripe_customer_id, create a new customer</span>
                     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">stripe_customer_id</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="n">customer</span> <span class="o">=</span> <span class="n">stripe</span><span class="o">.</span><span class="n">Customer</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
                             <span class="n">email</span><span class="o">=</span><span class="n">current_user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>
-                            <span class="n">name</span><span class="o">=</span><span class="n">current_user</span><span class="o">.</span><span class="n">firstName</span> <span class="o">+</span> <span class="s2">&quot; &quot;</span> <span class="o">+</span> <span class="n">current_user</span><span class="o">.</span><span class="n">lastName</span><span class="p">,</span>
+                            <span class="n">name</span><span class="o">=</span><span class="n">current_user</span><span class="o">.</span><span class="n">firstName</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">current_user</span><span class="o">.</span><span class="n">lastName</span><span class="p">,</span>
                         <span class="p">)</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">stripe_customer_id</span> <span class="o">=</span> <span class="n">customer</span><span class="o">.</span><span class="n">id</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
                     <span class="c1"># Based on the tier selected, select the price</span>
                     <span class="k">try</span><span class="p">:</span>
-                        <span class="n">creditsRequested</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;numberOfCredits&quot;</span><span class="p">)</span>
+                        <span class="n">creditsRequested</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"numberOfCredits"</span><span class="p">)</span>
 
                         <span class="c1"># Validate the number of credits</span>
                         <span class="k">if</span> <span class="ow">not</span> <span class="n">creditsRequested</span><span class="o">.</span><span class="n">isdigit</span><span class="p">():</span>
-                            <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Invalid number of credits selected.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
-                            <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.billing&quot;</span><span class="p">))</span>
+                            <span class="n">flash</span><span class="p">(</span><span class="s2">"Invalid number of credits selected."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
+                            <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.billing"</span><span class="p">))</span>
 
                         <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">creditsRequested</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">1000</span><span class="p">:</span>
-                            <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;You must purchase at least 1000 credits.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
-                            <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.billing&quot;</span><span class="p">))</span>
+                            <span class="n">flash</span><span class="p">(</span><span class="s2">"You must purchase at least 1000 credits."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
+                            <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.billing"</span><span class="p">))</span>
 
                         <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">creditsRequested</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">10000000</span><span class="p">:</span>
                             <span class="n">flash</span><span class="p">(</span>
-                                <span class="s2">&quot;You can purchase up to 10,000,000 credits.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span>
+                                <span class="s2">"You can purchase up to 10,000,000 credits."</span><span class="p">,</span> <span class="s2">"danger"</span>
                             <span class="p">)</span>
-                            <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.billing&quot;</span><span class="p">))</span>
+                            <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.billing"</span><span class="p">))</span>
 
                     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error while parsing the numberOfCredits requested: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Invalid tier selected.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error while parsing the numberOfCredits requested: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">flash</span><span class="p">(</span><span class="s2">"Invalid tier selected."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
                         <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">referrer</span><span class="p">)</span>
 
                     <span class="n">checkout_session</span> <span class="o">=</span> <span class="n">stripe</span><span class="o">.</span><span class="n">checkout</span><span class="o">.</span><span class="n">Session</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
                         <span class="n">customer</span><span class="o">=</span><span class="n">current_user</span><span class="o">.</span><span class="n">stripe_customer_id</span><span class="p">,</span>
                         <span class="n">line_items</span><span class="o">=</span><span class="p">[</span>
                             <span class="p">{</span>
-                                <span class="s2">&quot;price_data&quot;</span><span class="p">:</span> <span class="p">{</span>
-                                    <span class="s2">&quot;unit_amount&quot;</span><span class="p">:</span> <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span>
-                                        <span class="s2">&quot;STRIPE_CREDIT_UNIT_COST&quot;</span>
+                                <span class="s2">"price_data"</span><span class="p">:</span> <span class="p">{</span>
+                                    <span class="s2">"unit_amount"</span><span class="p">:</span> <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span>
+                                        <span class="s2">"STRIPE_CREDIT_UNIT_COST"</span>
                                     <span class="p">],</span>
-                                    <span class="s2">&quot;currency&quot;</span><span class="p">:</span> <span class="s2">&quot;usd&quot;</span><span class="p">,</span>
-                                    <span class="s2">&quot;product&quot;</span><span class="p">:</span> <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span>
-                                        <span class="s2">&quot;STRIPE_PRODUCT_ID_FOR_CREDITS&quot;</span>
+                                    <span class="s2">"currency"</span><span class="p">:</span> <span class="s2">"usd"</span><span class="p">,</span>
+                                    <span class="s2">"product"</span><span class="p">:</span> <span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span>
+                                        <span class="s2">"STRIPE_PRODUCT_ID_FOR_CREDITS"</span>
                                     <span class="p">],</span>
                                 <span class="p">},</span>
-                                <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">creditsRequested</span><span class="p">),</span>
+                                <span class="s2">"quantity"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">creditsRequested</span><span class="p">),</span>
                             <span class="p">}</span>
                         <span class="p">],</span>
                         <span class="n">metadata</span><span class="o">=</span><span class="p">{</span>
                             <span class="c1"># Save the number of credits requested in the metadata</span>
-                            <span class="c1"># So that we can update the user&#39;s credits in the webhook</span>
-                            <span class="c1"># Otherwise, Stripe doesn&#39;t tell us how many credits were purchased</span>
-                            <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">creditsRequested</span><span class="p">),</span>
+                            <span class="c1"># So that we can update the user's credits in the webhook</span>
+                            <span class="c1"># Otherwise, Stripe doesn't tell us how many credits were purchased</span>
+                            <span class="s2">"quantity"</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">creditsRequested</span><span class="p">),</span>
                         <span class="p">},</span>
                         <span class="n">payment_intent_data</span><span class="o">=</span><span class="p">{</span>
                             <span class="c1"># The description shown in the list of charges</span>
-                            <span class="s2">&quot;description&quot;</span><span class="p">:</span> <span class="sa">f</span><span class="s2">&quot;Purchase of </span><span class="si">{</span><span class="n">creditsRequested</span><span class="si">}</span><span class="s2"> credits&quot;</span><span class="p">,</span>
+                            <span class="s2">"description"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"Purchase of </span><span class="si">{</span><span class="n">creditsRequested</span><span class="si">}</span><span class="s2"> credits"</span><span class="p">,</span>
                         <span class="p">},</span>
-                        <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;payment&quot;</span><span class="p">,</span>
-                        <span class="n">payment_method_types</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;card&quot;</span><span class="p">],</span>
-                        <span class="n">success_url</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROOT_URL&quot;</span><span class="p">]</span>
-                        <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.billing&quot;</span><span class="p">)</span>
-                        <span class="o">+</span> <span class="s2">&quot;/success&quot;</span><span class="p">,</span>
-                        <span class="n">cancel_url</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROOT_URL&quot;</span><span class="p">]</span>
-                        <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.billing&quot;</span><span class="p">)</span>
-                        <span class="o">+</span> <span class="s2">&quot;/cancel&quot;</span><span class="p">,</span>
-                        <span class="n">automatic_tax</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;enabled&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+                        <span class="n">mode</span><span class="o">=</span><span class="s2">"payment"</span><span class="p">,</span>
+                        <span class="n">payment_method_types</span><span class="o">=</span><span class="p">[</span><span class="s2">"card"</span><span class="p">],</span>
+                        <span class="n">success_url</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"APP_ROOT_URL"</span><span class="p">]</span>
+                        <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.billing"</span><span class="p">)</span>
+                        <span class="o">+</span> <span class="s2">"/success"</span><span class="p">,</span>
+                        <span class="n">cancel_url</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"APP_ROOT_URL"</span><span class="p">]</span>
+                        <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.billing"</span><span class="p">)</span>
+                        <span class="o">+</span> <span class="s2">"/cancel"</span><span class="p">,</span>
+                        <span class="n">automatic_tax</span><span class="o">=</span><span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
                         <span class="n">customer_update</span><span class="o">=</span><span class="p">{</span>
-                            <span class="s2">&quot;address&quot;</span><span class="p">:</span> <span class="s2">&quot;auto&quot;</span><span class="p">,</span>  <span class="c1"># Automatically update the customer&#39;s address</span>
+                            <span class="s2">"address"</span><span class="p">:</span> <span class="s2">"auto"</span><span class="p">,</span>  <span class="c1"># Automatically update the customer's address</span>
                         <span class="p">},</span>
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">flash</span><span class="p">(</span>
-                        <span class="s2">&quot;An error occurred while processing your payment. Please try again later.&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;danger&quot;</span><span class="p">,</span>
+                        <span class="s2">"An error occurred while processing your payment. Please try again later."</span><span class="p">,</span>
+                        <span class="s2">"danger"</span><span class="p">,</span>
                     <span class="p">)</span>
                     <span class="nb">print</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;An error occurred while creating the Stripe checkout session:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="sa">f</span><span class="s2">"An error occurred while creating the Stripe checkout session:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
                     <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span>
                         <span class="n">url_for</span><span class="p">(</span>
-                            <span class="s2">&quot;private_bp.billing&quot;</span><span class="p">,</span>
+                            <span class="s2">"private_bp.billing"</span><span class="p">,</span>
                         <span class="p">)</span>
                     <span class="p">)</span>
 
                 <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">checkout_session</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="mi">303</span><span class="p">)</span>
 
             <span class="c1"># Redirect to the Stripe for subscription</span>
-            <span class="k">case</span> <span class="s2">&quot;billing-portal&quot;</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">!=</span> <span class="s2">&quot;POST&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"billing-portal"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">!=</span> <span class="s2">"POST"</span><span class="p">:</span>
                     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span>
                 <span class="k">try</span><span class="p">:</span>
                     <span class="n">checkout_session</span> <span class="o">=</span> <span class="n">stripe</span><span class="o">.</span><span class="n">billing_portal</span><span class="o">.</span><span class="n">Session</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
@@ -1007,77 +929,77 @@ window.runMermaid = runMermaid;</script>
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">flash</span><span class="p">(</span>
-                        <span class="s2">&quot;An error occurred while processing your payment. Please try again later.&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;danger&quot;</span><span class="p">,</span>
+                        <span class="s2">"An error occurred while processing your payment. Please try again later."</span><span class="p">,</span>
+                        <span class="s2">"danger"</span><span class="p">,</span>
                     <span class="p">)</span>
                     <span class="nb">print</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;An error occurred while creating the Stripe billing_portal session:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="sa">f</span><span class="s2">"An error occurred while creating the Stripe billing_portal session:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
                     <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span>
                         <span class="n">url_for</span><span class="p">(</span>
-                            <span class="s2">&quot;private_bp.billing&quot;</span><span class="p">,</span>
+                            <span class="s2">"private_bp.billing"</span><span class="p">,</span>
                         <span class="p">)</span>
                     <span class="p">)</span>
 
                 <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">checkout_session</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">code</span><span class="o">=</span><span class="mi">303</span><span class="p">)</span>
 
             <span class="c1"># Redirect to the Stripe checkout page</span>
-            <span class="k">case</span> <span class="s2">&quot;checkout&quot;</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">!=</span> <span class="s2">&quot;POST&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"checkout"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">!=</span> <span class="s2">"POST"</span><span class="p">:</span>
                     <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">400</span><span class="p">)</span>
 
                 <span class="k">try</span><span class="p">:</span>
-                    <span class="c1"># If the user doesn&#39;t have a stripe_customer_id, create a new customer</span>
+                    <span class="c1"># If the user doesn't have a stripe_customer_id, create a new customer</span>
                     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">stripe_customer_id</span> <span class="o">==</span> <span class="kc">None</span><span class="p">:</span>
                         <span class="n">customer</span> <span class="o">=</span> <span class="n">stripe</span><span class="o">.</span><span class="n">Customer</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
                             <span class="n">email</span><span class="o">=</span><span class="n">current_user</span><span class="o">.</span><span class="n">email</span><span class="p">,</span>
-                            <span class="n">name</span><span class="o">=</span><span class="n">current_user</span><span class="o">.</span><span class="n">firstName</span> <span class="o">+</span> <span class="s2">&quot; &quot;</span> <span class="o">+</span> <span class="n">current_user</span><span class="o">.</span><span class="n">lastName</span><span class="p">,</span>
+                            <span class="n">name</span><span class="o">=</span><span class="n">current_user</span><span class="o">.</span><span class="n">firstName</span> <span class="o">+</span> <span class="s2">" "</span> <span class="o">+</span> <span class="n">current_user</span><span class="o">.</span><span class="n">lastName</span><span class="p">,</span>
                         <span class="p">)</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">stripe_customer_id</span> <span class="o">=</span> <span class="n">customer</span><span class="o">.</span><span class="n">id</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
                     <span class="c1"># Based on the tier selected, select the price</span>
                     <span class="k">try</span><span class="p">:</span>
-                        <span class="n">tierRequested</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;tier&quot;</span><span class="p">)</span>
+                        <span class="n">tierRequested</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"tier"</span><span class="p">)</span>
                         <span class="n">tierMatched</span> <span class="o">=</span> <span class="n">Tiers</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">filter_by</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">tierRequested</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
                         <span class="n">price_id</span> <span class="o">=</span> <span class="n">tierMatched</span><span class="o">.</span><span class="n">stripe_price_id</span>
                     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Error while matching the tier: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-                        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Invalid tier selected.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+                        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Error while matching the tier: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+                        <span class="n">flash</span><span class="p">(</span><span class="s2">"Invalid tier selected."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
                         <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">referrer</span><span class="p">)</span>
 
                     <span class="n">checkout_session</span> <span class="o">=</span> <span class="n">stripe</span><span class="o">.</span><span class="n">checkout</span><span class="o">.</span><span class="n">Session</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
                         <span class="n">customer</span><span class="o">=</span><span class="n">current_user</span><span class="o">.</span><span class="n">stripe_customer_id</span><span class="p">,</span>
                         <span class="n">line_items</span><span class="o">=</span><span class="p">[</span>
                             <span class="p">{</span>
-                                <span class="s2">&quot;price&quot;</span><span class="p">:</span> <span class="n">price_id</span><span class="p">,</span>
-                                <span class="s2">&quot;quantity&quot;</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
+                                <span class="s2">"price"</span><span class="p">:</span> <span class="n">price_id</span><span class="p">,</span>
+                                <span class="s2">"quantity"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span>
                             <span class="p">}</span>
                         <span class="p">],</span>
-                        <span class="n">mode</span><span class="o">=</span><span class="s2">&quot;subscription&quot;</span><span class="p">,</span>
-                        <span class="n">payment_method_types</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;card&quot;</span><span class="p">],</span>
-                        <span class="n">success_url</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROOT_URL&quot;</span><span class="p">]</span>
-                        <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.billing&quot;</span><span class="p">)</span>
-                        <span class="o">+</span> <span class="s2">&quot;/success&quot;</span><span class="p">,</span>
-                        <span class="n">cancel_url</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROOT_URL&quot;</span><span class="p">]</span>
-                        <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;private_bp.billing&quot;</span><span class="p">)</span>
-                        <span class="o">+</span> <span class="s2">&quot;/cancel&quot;</span><span class="p">,</span>
-                        <span class="n">automatic_tax</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;enabled&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
+                        <span class="n">mode</span><span class="o">=</span><span class="s2">"subscription"</span><span class="p">,</span>
+                        <span class="n">payment_method_types</span><span class="o">=</span><span class="p">[</span><span class="s2">"card"</span><span class="p">],</span>
+                        <span class="n">success_url</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"APP_ROOT_URL"</span><span class="p">]</span>
+                        <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.billing"</span><span class="p">)</span>
+                        <span class="o">+</span> <span class="s2">"/success"</span><span class="p">,</span>
+                        <span class="n">cancel_url</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"APP_ROOT_URL"</span><span class="p">]</span>
+                        <span class="o">+</span> <span class="n">url_for</span><span class="p">(</span><span class="s2">"private_bp.billing"</span><span class="p">)</span>
+                        <span class="o">+</span> <span class="s2">"/cancel"</span><span class="p">,</span>
+                        <span class="n">automatic_tax</span><span class="o">=</span><span class="p">{</span><span class="s2">"enabled"</span><span class="p">:</span> <span class="kc">True</span><span class="p">},</span>
                         <span class="n">customer_update</span><span class="o">=</span><span class="p">{</span>
-                            <span class="s2">&quot;address&quot;</span><span class="p">:</span> <span class="s2">&quot;auto&quot;</span><span class="p">,</span>  <span class="c1"># Automatically update the customer&#39;s address</span>
+                            <span class="s2">"address"</span><span class="p">:</span> <span class="s2">"auto"</span><span class="p">,</span>  <span class="c1"># Automatically update the customer's address</span>
                         <span class="p">},</span>
                     <span class="p">)</span>
                 <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
                     <span class="n">flash</span><span class="p">(</span>
-                        <span class="s2">&quot;An error occurred while processing your payment. Please try again later.&quot;</span><span class="p">,</span>
-                        <span class="s2">&quot;danger&quot;</span><span class="p">,</span>
+                        <span class="s2">"An error occurred while processing your payment. Please try again later."</span><span class="p">,</span>
+                        <span class="s2">"danger"</span><span class="p">,</span>
                     <span class="p">)</span>
                     <span class="nb">print</span><span class="p">(</span>
-                        <span class="sa">f</span><span class="s2">&quot;An error occurred while creating the Stripe checkout session:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span>
+                        <span class="sa">f</span><span class="s2">"An error occurred while creating the Stripe checkout session:</span><span class="se">\n</span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span>
                     <span class="p">)</span>
                     <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span>
                         <span class="n">url_for</span><span class="p">(</span>
-                            <span class="s2">&quot;private_bp.billing&quot;</span><span class="p">,</span>
+                            <span class="s2">"private_bp.billing"</span><span class="p">,</span>
                         <span class="p">)</span>
                     <span class="p">)</span>
 
@@ -1088,11 +1010,11 @@ window.runMermaid = runMermaid;</script>
                 <span class="n">charges</span> <span class="o">=</span> <span class="kc">None</span>
                 <span class="k">if</span> <span class="n">customer_id</span> <span class="o">!=</span> <span class="kc">None</span><span class="p">:</span>
                     <span class="n">charges</span> <span class="o">=</span> <span class="n">stripe</span><span class="o">.</span><span class="n">Charge</span><span class="o">.</span><span class="n">list</span><span class="p">(</span>
-                        <span class="n">customer</span><span class="o">=</span><span class="n">customer_id</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="s2">&quot;succeeded&quot;</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span>
+                        <span class="n">customer</span><span class="o">=</span><span class="n">customer_id</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="s2">"succeeded"</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">100</span>
                     <span class="p">)</span>
 
                 <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;private/billing/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html&quot;</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"private/billing/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html"</span><span class="p">,</span>
                     <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span>
                     <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
                     <span class="n">tiers</span><span class="o">=</span><span class="n">Tiers</span><span class="o">.</span><span class="n">query</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span>
@@ -1101,107 +1023,107 @@ window.runMermaid = runMermaid;</script>
     <span class="k">except</span> <span class="n">TemplateNotFound</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/account&quot;</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;account&quot;</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/account/&lt;path&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/account"</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"account"</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/account/&lt;path&gt;"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
 <span class="nd">@login_required</span>
 <div class="viewcode-block" id="account">
 <a class="viewcode-back" href="../../autoapi/app/views_private/index.html#app.views_private.account">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">account</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the account pages routing.</span>
+<span class="w">    </span><span class="sd">"""The view function for the account pages routing.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path (str): The part of the requested endpoint after /account/.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The rendered template for the requested account page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Redirect to email confirmation</span>
     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">email_confirmed</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">flash</span><span class="p">(</span>
-            <span class="s2">&quot;Please confirm your email address first by entering the confirmation code we have emailed you.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;error&quot;</span><span class="p">,</span>
+            <span class="s2">"Please confirm your email address first by entering the confirmation code we have emailed you."</span><span class="p">,</span>
+            <span class="s2">"error"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.email_confirmation_by_code&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.email_confirmation_by_code"</span><span class="p">))</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># Declare the registration form</span>
         <span class="n">form</span> <span class="o">=</span> <span class="n">ProfileDetailsForm</span><span class="p">()</span>
         <span class="k">match</span> <span class="n">path</span><span class="p">:</span>
-            <span class="k">case</span> <span class="s2">&quot;upload-profile-pic&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"upload-profile-pic"</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">generate_upload_link_profile_picture</span><span class="p">(</span>
                     <span class="n">current_user</span><span class="p">,</span>
-                    <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;file_type&quot;</span><span class="p">),</span>
+                    <span class="n">request</span><span class="o">.</span><span class="n">args</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"file_type"</span><span class="p">),</span>
                 <span class="p">)</span>
 
-            <span class="k">case</span> <span class="s2">&quot;enable_totp&quot;</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;POST&quot;</span><span class="p">:</span>
-                    <span class="n">otp</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">[</span><span class="s2">&quot;otp&quot;</span><span class="p">]</span>
-                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Checking code (</span><span class="si">{</span><span class="n">otp</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">current_user</span><span class="o">.</span><span class="n">totp_match</span><span class="p">(</span><span class="n">otp</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+            <span class="k">case</span> <span class="s2">"enable_totp"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span><span class="p">:</span>
+                    <span class="n">otp</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="p">[</span><span class="s2">"otp"</span><span class="p">]</span>
+                    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Checking code (</span><span class="si">{</span><span class="n">otp</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">current_user</span><span class="o">.</span><span class="n">totp_match</span><span class="p">(</span><span class="n">otp</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
                     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">totp_match</span><span class="p">(</span><span class="n">otp</span><span class="p">):</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">totp_enabled</span> <span class="o">=</span> <span class="mi">1</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-                        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Two-factor authentication has been enabled.&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">)</span>
+                        <span class="n">flash</span><span class="p">(</span><span class="s2">"Two-factor authentication has been enabled."</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
-                        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Invalid code. Please try again.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span><span class="p">)</span>
+                        <span class="n">flash</span><span class="p">(</span><span class="s2">"Invalid code. Please try again."</span><span class="p">,</span> <span class="s2">"danger"</span><span class="p">)</span>
                     <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">referrer</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+                    <span class="k">return</span> <span class="s2">""</span>
 
-            <span class="k">case</span> <span class="s2">&quot;disable_totp&quot;</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;POST&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">"disable_totp"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span><span class="p">:</span>
                     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">totp_enabled</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">totp_reset_secret</span><span class="p">()</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">totp_enabled</span> <span class="o">=</span> <span class="mi">0</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-                        <span class="n">flash</span><span class="p">(</span><span class="s2">&quot;Two-factor authentication has been disabled.&quot;</span><span class="p">,</span> <span class="s2">&quot;info&quot;</span><span class="p">)</span>
+                        <span class="n">flash</span><span class="p">(</span><span class="s2">"Two-factor authentication has been disabled."</span><span class="p">,</span> <span class="s2">"info"</span><span class="p">)</span>
                     <span class="k">else</span><span class="p">:</span>
                         <span class="n">flash</span><span class="p">(</span>
-                            <span class="s2">&quot;Two-factor authentication is already disabled.&quot;</span><span class="p">,</span> <span class="s2">&quot;danger&quot;</span>
+                            <span class="s2">"Two-factor authentication is already disabled."</span><span class="p">,</span> <span class="s2">"danger"</span>
                         <span class="p">)</span>
                     <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">referrer</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
-                    <span class="k">return</span> <span class="s2">&quot;&quot;</span>
+                    <span class="k">return</span> <span class="s2">""</span>
 
-            <span class="k">case</span> <span class="s2">&quot;&quot;</span> <span class="o">|</span> <span class="s2">&quot;account&quot;</span><span class="p">:</span>
-                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">&quot;POST&quot;</span><span class="p">:</span>
+            <span class="k">case</span> <span class="s2">""</span> <span class="o">|</span> <span class="s2">"account"</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">method</span> <span class="o">==</span> <span class="s2">"POST"</span><span class="p">:</span>
                     <span class="c1"># If bucket upload request returns 200, JS calls this endpoint</span>
                     <span class="c1"># Then we set the avatar_uploaded flag to True,</span>
                     <span class="c1"># so that user.avatar() serves the image from the bucket</span>
-                    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;profile-pic-updated&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;yes&quot;</span><span class="p">:</span>
+                    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"profile-pic-updated"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"yes"</span><span class="p">:</span>
                         <span class="k">try</span><span class="p">:</span>
                             <span class="n">current_user</span><span class="o">.</span><span class="n">avatar_uploaded</span> <span class="o">=</span> <span class="kc">True</span>
                             <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
-                            <span class="k">return</span> <span class="s2">&quot;success&quot;</span><span class="p">,</span> <span class="mi">200</span>
+                            <span class="k">return</span> <span class="s2">"success"</span><span class="p">,</span> <span class="mi">200</span>
                         <span class="k">except</span><span class="p">:</span>
-                            <span class="k">return</span> <span class="s2">&quot;failed&quot;</span><span class="p">,</span> <span class="mi">500</span>
+                            <span class="k">return</span> <span class="s2">"failed"</span><span class="p">,</span> <span class="mi">500</span>
 
                     <span class="c1"># If the profile details form is submitted</span>
                     <span class="k">if</span> <span class="n">form</span><span class="o">.</span><span class="n">validate_on_submit</span><span class="p">():</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">firstName</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                            <span class="s2">&quot;firstName&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span>
+                            <span class="s2">"firstName"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span>
                         <span class="p">)</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">lastName</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span>
-                            <span class="s2">&quot;lastName&quot;</span><span class="p">,</span> <span class="s2">&quot;&quot;</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span>
+                            <span class="s2">"lastName"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">str</span>
                         <span class="p">)</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">newsletter</span> <span class="o">=</span> <span class="p">(</span>
-                            <span class="mi">1</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;newsletter&quot;</span><span class="p">)</span> <span class="o">==</span> <span class="s2">&quot;y&quot;</span> <span class="k">else</span> <span class="mi">0</span>
+                            <span class="mi">1</span> <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">form</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"newsletter"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"y"</span> <span class="k">else</span> <span class="mi">0</span>
                         <span class="p">)</span>
                         <span class="n">current_user</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
 
                 <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;private/account/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html&quot;</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"private/account/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html"</span><span class="p">,</span>
                     <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span>
                     <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span>
                     <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
                 <span class="p">)</span>
             <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                    <span class="sa">f</span><span class="s2">&quot;private/account/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html&quot;</span><span class="p">,</span>
+                    <span class="sa">f</span><span class="s2">"private/account/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html"</span><span class="p">,</span>
                     <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span>
                     <span class="n">form</span><span class="o">=</span><span class="n">form</span><span class="p">,</span>
                     <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span>
@@ -1209,18 +1131,18 @@ window.runMermaid = runMermaid;</script>
     <span class="k">except</span> <span class="n">TemplateNotFound</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span></div>
 
 
 
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/admin&quot;</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;admin&quot;</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/admin/&lt;path:path&gt;&quot;</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;GET&quot;</span><span class="p">,</span> <span class="s2">&quot;POST&quot;</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/admin"</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"admin"</span><span class="p">},</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/admin/&lt;path:path&gt;"</span><span class="p">,</span> <span class="n">methods</span><span class="o">=</span><span class="p">[</span><span class="s2">"GET"</span><span class="p">,</span> <span class="s2">"POST"</span><span class="p">])</span>
 <span class="nd">@login_required</span>
 <div class="viewcode-block" id="admin">
 <a class="viewcode-back" href="../../autoapi/app/views_private/index.html#app.views_private.admin">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">admin</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the admin privileged pages&#39; routing.</span>
+<span class="w">    </span><span class="sd">"""The view function for the admin privileged pages' routing.</span>
 
 <span class="sd">    path:path is used to catch all paths, including those with multiple slashes (/)</span>
 
@@ -1229,51 +1151,51 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The rendered template for the requested admin page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># If this user is not admin, return 403</span>
-    <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">role</span> <span class="o">!=</span> <span class="s2">&quot;admin&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">role</span> <span class="o">!=</span> <span class="s2">"admin"</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">403</span><span class="p">)</span>
 
     <span class="c1"># If this is an email rendering path</span>
-    <span class="k">if</span> <span class="n">path</span><span class="p">[:</span><span class="mi">6</span><span class="p">]</span> <span class="o">==</span> <span class="s2">&quot;email/&quot;</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">path</span><span class="p">[:</span><span class="mi">6</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"email/"</span><span class="p">:</span>
         <span class="c1"># Try to render the email template</span>
         <span class="n">email_template</span> <span class="o">=</span> <span class="n">path</span><span class="p">[</span><span class="mi">6</span><span class="p">:]</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-                <span class="sa">f</span><span class="s2">&quot;emails/</span><span class="si">{</span><span class="n">email_template</span><span class="si">}</span><span class="s2">.html&quot;</span><span class="p">,</span>
+                <span class="sa">f</span><span class="s2">"emails/</span><span class="si">{</span><span class="n">email_template</span><span class="si">}</span><span class="s2">.html"</span><span class="p">,</span>
                 <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">,</span>
-                <span class="n">appName</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_NAME&quot;</span><span class="p">],</span>
-                <span class="n">appHome</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">&quot;APP_ROOT_URL&quot;</span><span class="p">],</span>
-                <span class="n">resetLink</span><span class="o">=</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.set_new_password&quot;</span><span class="p">,</span> <span class="n">_external</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-                <span class="o">+</span> <span class="s2">&quot;/dummyToken&quot;</span><span class="p">,</span>
+                <span class="n">appName</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"APP_NAME"</span><span class="p">],</span>
+                <span class="n">appHome</span><span class="o">=</span><span class="n">current_app</span><span class="o">.</span><span class="n">config</span><span class="p">[</span><span class="s2">"APP_ROOT_URL"</span><span class="p">],</span>
+                <span class="n">resetLink</span><span class="o">=</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.set_new_password"</span><span class="p">,</span> <span class="n">_external</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                <span class="o">+</span> <span class="s2">"/dummyToken"</span><span class="p">,</span>
             <span class="p">)</span>
         <span class="k">except</span> <span class="n">TemplateNotFound</span><span class="p">:</span>
-            <span class="k">return</span> <span class="s2">&quot;Email template not found.&quot;</span><span class="p">,</span> <span class="mi">404</span>
+            <span class="k">return</span> <span class="s2">"Email template not found."</span><span class="p">,</span> <span class="mi">404</span>
 
     <span class="c1"># Try to find the matching admin page template</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># If the path matches a template, return the template</span>
         <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span>
-            <span class="sa">f</span><span class="s2">&quot;private/admin/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
+            <span class="sa">f</span><span class="s2">"private/admin/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span>
         <span class="p">)</span>
 
     <span class="k">except</span> <span class="n">TemplateNotFound</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span></div>
 
 
 
 <span class="c1"># Generic private pages routing</span>
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/&quot;</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">&quot;path&quot;</span><span class="p">:</span> <span class="s2">&quot;index&quot;</span><span class="p">})</span>
-<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">&quot;/&lt;path&gt;&quot;</span><span class="p">)</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/"</span><span class="p">,</span> <span class="n">defaults</span><span class="o">=</span><span class="p">{</span><span class="s2">"path"</span><span class="p">:</span> <span class="s2">"index"</span><span class="p">})</span>
+<span class="nd">@private_bp</span><span class="o">.</span><span class="n">route</span><span class="p">(</span><span class="s2">"/&lt;path&gt;"</span><span class="p">)</span>
 <span class="nd">@login_required</span>
 <div class="viewcode-block" id="private_index">
 <a class="viewcode-back" href="../../autoapi/app/views_private/index.html#app.views_private.private_index">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">private_index</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;The view function for the private pages routing.</span>
+<span class="w">    </span><span class="sd">"""The view function for the private pages routing.</span>
 
 <span class="sd">    This is the fallback view function for all private pages at /app/.</span>
 
@@ -1282,25 +1204,25 @@ window.runMermaid = runMermaid;</script>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        Response: The rendered template for the requested private page.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="c1"># Redirect to email confirmation</span>
     <span class="k">if</span> <span class="n">current_user</span><span class="o">.</span><span class="n">email_confirmed</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="n">flash</span><span class="p">(</span>
-            <span class="s2">&quot;Please confirm your email address first by entering the confirmation code we have emailed you.&quot;</span><span class="p">,</span>
-            <span class="s2">&quot;error&quot;</span><span class="p">,</span>
+            <span class="s2">"Please confirm your email address first by entering the confirmation code we have emailed you."</span><span class="p">,</span>
+            <span class="s2">"error"</span><span class="p">,</span>
         <span class="p">)</span>
-        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">&quot;auth_bp.email_confirmation_by_code&quot;</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">redirect</span><span class="p">(</span><span class="n">url_for</span><span class="p">(</span><span class="s2">"auth_bp.email_confirmation_by_code"</span><span class="p">))</span>
 
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># Serve the file (if exists) from app/templates/private/PATH.html</span>
-        <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;private/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html&quot;</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">render_template</span><span class="p">(</span><span class="sa">f</span><span class="s2">"private/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.html"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">,</span> <span class="n">user</span><span class="o">=</span><span class="n">current_user</span><span class="p">)</span>
 
     <span class="k">except</span> <span class="n">TemplateNotFound</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">404</span><span class="p">)</span>
 
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ERROR 500: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">error_page</span><span class="p">(</span><span class="mi">500</span><span class="p">)</span></div>
 
 </pre></div>
