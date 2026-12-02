@@ -88,6 +88,8 @@ jobs:
 
             # Step 7: Commit and push the badge
             - name: Commit and push badge
+              # Pull requests are checked out without a branch, so there is nothing to push to
+              if: ${{ github.event_name == 'push' }}
               env:
                   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
