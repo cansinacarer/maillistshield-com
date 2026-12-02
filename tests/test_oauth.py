@@ -131,10 +131,11 @@ def bearer(token):
     return {"Authorization": f"Bearer {token}"}
 
 
-def test_metadata(web):
+def test_metadata(web, oauth_app):
+    issuer = oauth_app.config["APP_ROOT_URL"].rstrip("/")
     meta = web.get("/.well-known/oauth-authorization-server").get_json()
-    assert meta["issuer"] == "https://maillistshield.com"
-    assert meta["registration_endpoint"] == "https://maillistshield.com/oauth/register"
+    assert meta["issuer"] == issuer
+    assert meta["registration_endpoint"] == f"{issuer}/oauth/register"
     assert meta["code_challenge_methods_supported"] == ["S256"]
     assert "none" in meta["token_endpoint_auth_methods_supported"]
 
