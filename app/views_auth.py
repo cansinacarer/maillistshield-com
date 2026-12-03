@@ -11,7 +11,7 @@ import requests
 import json
 import random
 import string
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from itsdangerous import URLSafeTimedSerializer
 
 # Flask modules
@@ -70,12 +70,14 @@ def safe_next(target, default="/app"):
     Returns:
         str: A safe local path.
     """
-    if (
-        not target
-        or not target.startswith("/")
-        or target.startswith("//")
-        or "\\" in target
-    ):
+    if not target or not target.startswith("/") or target.startswith("//"):
+        return default
+    # Browsers treat a backslash like "/" and drop tabs and newlines, so a
+    # backslash or a tab after the first "/" could turn it into "//evil.com"
+    if "\\" in target or any(ord(c) < 0x20 or ord(c) == 0x7F for c in target):
+        return default
+    parts = urlsplit(target)
+    if parts.scheme or parts.netloc:
         return default
     return target
 

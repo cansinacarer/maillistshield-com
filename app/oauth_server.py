@@ -16,9 +16,11 @@ The objects in this module are attached to the app in create_app().
 """
 
 import ipaddress
+import time
 from urllib.parse import urlsplit
 
 from flask import current_app
+from sqlalchemy import delete, update
 from authlib.integrations.flask_oauth2 import AuthorizationServer
 from authlib.oauth2.rfc6749 import grants
 from authlib.oauth2.rfc7591 import ClientRegistrationEndpoint
@@ -88,15 +90,28 @@ class AuthorizationCodeGrant(grants.AuthorizationCodeGrant):
         return item
 
     def query_authorization_code(self, code, client):
+        """Find the code and consume it in the same step.
+
+        Two simultaneous token requests with the same code can both find it,
+        but only one DELETE removes the row, so only that request gets a token.
+        """
         item = OAuth2AuthorizationCode.query.filter_by(
             code=code, client_id=client.client_id
         ).first()
-        if item and not item.is_expired():
+        if not item:
+            return None
+        # Keep the loaded fields after the row is gone; Authlib still reads them
+        db.session.expunge(item)
+        deleted = db.session.execute(
+            delete(OAuth2AuthorizationCode).where(OAuth2AuthorizationCode.id == item.id)
+        ).rowcount
+        db.session.commit()
+        if deleted == 1 and not item.is_expired():
             return item
 
     def delete_authorization_code(self, authorization_code):
-        db.session.delete(authorization_code)
-        db.session.commit()
+        # Already consumed in query_authorization_code
+        pass
 
     def authenticate_user(self, authorization_code):
         return db.session.get(Users, authorization_code.user_id)
@@ -110,8 +125,23 @@ class RefreshTokenGrant(grants.RefreshTokenGrant):
     INCLUDE_NEW_REFRESH_TOKEN = True
 
     def authenticate_refresh_token(self, refresh_token):
+        """Find a usable refresh token and claim it in the same step.
+
+        The conditional UPDATE only matches a token nobody has used yet, so of
+        two simultaneous refreshes with the same token, only one gets a new pair.
+        """
         token = OAuth2Token.find_by_refresh_token(refresh_token)
-        if token and token.is_refresh_token_valid():
+        if not token or not token.is_refresh_token_valid():
+            return None
+        claimed = db.session.execute(
+            update(OAuth2Token)
+            .where(
+                OAuth2Token.id == token.id, OAuth2Token.refresh_token_revoked_at == 0
+            )
+            .values(refresh_token_revoked_at=int(time.time()))
+        ).rowcount
+        db.session.commit()
+        if claimed == 1:
             return token
 
     def authenticate_user(self, refresh_token):

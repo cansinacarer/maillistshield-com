@@ -568,8 +568,17 @@ class OAuth2Token(db.Model, OAuth2TokenMixin):
     refresh_token = db.Column(db.String(64), index=True)
 
     def is_refresh_token_valid(self):
-        """Return True if the refresh token can still be exchanged."""
-        return not self.refresh_token_revoked_at
+        """Return True if the refresh token is unrevoked and within its lifetime.
+
+        The lifetime counts from issued_at, and every refresh issues a new
+        pair, so a client that keeps refreshing stays connected while an
+        abandoned or leaked refresh token stops working.
+        """
+        lifetime = current_app.config["OAUTH2_REFRESH_TOKEN_LIFETIME"]
+        return (
+            not self.refresh_token_revoked_at
+            and self.issued_at + lifetime > time.time()
+        )
 
     def is_access_token_valid(self):
         """Return True if the access token is neither revoked nor expired."""

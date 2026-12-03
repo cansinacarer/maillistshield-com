@@ -90,6 +90,10 @@ class Config:
     # Access tokens last an hour; clients use the refresh token to get a new pair
     OAUTH2_TOKEN_EXPIRES_IN = {"authorization_code": 3600, "refresh_token": 3600}
     OAUTH2_REFRESH_TOKEN_GENERATOR = True
+    # A refresh token not used for this long (seconds) stops working
+    OAUTH2_REFRESH_TOKEN_LIFETIME = config(
+        "OAUTH2_REFRESH_TOKEN_LIFETIME", cast=int, default=30 * 24 * 3600
+    )
     OAUTH2_SCOPES_SUPPORTED = ["validate"]
     # Redirect URIs that Dynamic Client Registration accepts, besides loopback
     # addresses (http://localhost:<port>/..., used by Claude Code)

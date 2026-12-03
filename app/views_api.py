@@ -4,8 +4,6 @@ This module defines the REST API endpoints for email validation,
 credit balance retrieval, and API key testing.
 """
 
-from hashlib import sha256
-
 # Flask modules
 from flask import (
     Blueprint,
@@ -20,7 +18,7 @@ from flask_limiter.util import get_remote_address
 
 # App modules
 
-from app import csrf
+from app import csrf, db
 from app.models import Users, APIKeys, OAuth2Token
 from app.views import limiter
 from app.config import appTimezone
@@ -30,19 +28,19 @@ api_bp = Blueprint("api_bp", __name__)
 
 
 def api_rate_limit_key():
-    """Rate-limit API calls per credential rather than per IP address.
+    """Rate-limit API calls per user when the credential is valid, else per IP.
 
     Requests relayed by the MCP server all come from one IP, so an IP-based
-    limit would make every Claude user share a single budget.
+    limit would make every Claude user share a single budget. Requests with a
+    missing, unknown or rejected credential keep the IP-based limit, so trying
+    many made-up keys or tokens can't escape the limit.
 
     Returns:
-        str: A key identifying the API key or token, or the client IP if neither.
+        str: "user:<id>" for an authenticated request, otherwise the client IP.
     """
-    credential = request.headers.get("x-api-key") or request.headers.get(
-        "Authorization"
-    )
-    if credential:
-        return "credential:" + sha256(credential.encode("utf-8")).hexdigest()
+    user, _ = authenticate_api_request()
+    if user:
+        return f"user:{user.id}"
     return get_remote_address()
 
 
@@ -166,27 +164,48 @@ def invalid_token_response():
     abort(response)
 
 
-def get_user_from_oauth_token(token_plain):
-    """Fetch the user an OAuth access token was issued for.
+def authenticate_api_request():
+    """Look up the user for this request's credential, once per request.
 
-    Args:
-        token_plain: The access token from the Authorization header.
+    Accepts an OAuth access token in "Authorization: Bearer <token>" (issued
+    to apps like Claude) or an API key in the x-api-key header; a Bearer
+    token takes precedence. The rate limiter calls this before the view runs,
+    so the result is cached on the request and the view reuses it.
 
     Returns:
-        Users: The user who approved the token.
-
-    Note:
-        Aborts with a 401 if the token is unknown, expired, revoked, or
-        lacks the "validate" scope.
+        tuple: (user, None) on success, or (None, reason) where reason is
+            "missing", "invalid_token" or "invalid_key".
     """
-    token = OAuth2Token.find_by_access_token(token_plain) if token_plain else None
-    if (
-        not token
-        or not token.is_access_token_valid()
-        or "validate" not in token.get_scope().split()
-    ):
-        invalid_token_response()
-    return token.user
+    if "mls.api_auth" not in request.environ:
+        request.environ["mls.api_auth"] = _check_api_credential()
+    return request.environ["mls.api_auth"]
+
+
+def _check_api_credential():
+    auth_header = request.headers.get("Authorization", "")
+    if auth_header[:7].lower() == "bearer ":
+        token = OAuth2Token.find_by_access_token(auth_header[7:].strip())
+        if (
+            token
+            and token.is_access_token_valid()
+            and "validate" in token.get_scope().split()
+        ):
+            return token.user, None
+        return None, "invalid_token"
+
+    api_key = request.headers.get("x-api-key")
+    if not api_key:
+        return None, "missing"
+
+    # Check the provided API key against the stored hashes of active keys
+    for key in APIKeys.query.filter_by(is_active=True).all():
+        if key.check_key(api_key):
+            user = db.session.get(Users, key.user_id)
+            if not user:
+                break
+            key.update_last_used()
+            return user, None
+    return None, "invalid_key"
 
 
 def get_user_from_api_key(request):
@@ -205,40 +224,12 @@ def get_user_from_api_key(request):
         Aborts with appropriate error responses if the credential is
         missing, invalid, or not associated with a user.
     """
-
-    # OAuth access token, e.g. from Claude via the MCP server
-    auth_header = request.headers.get("Authorization", "")
-    if auth_header[:7].lower() == "bearer ":
-        return get_user_from_oauth_token(auth_header[7:].strip())
-
-    # Get the API key from the request headers
-    api_key = request.headers.get("x-api-key")
-    if not api_key:
+    user, error = authenticate_api_request()
+    if error == "missing":
         no_api_key_response()
-
-    # Fetch all active API keys from the database
-    all_keys = APIKeys.query.filter_by(is_active=True).all()
-    if not all_keys:
-        invalid_api_key_response()
-
-    # Check if the provided API key matches any stored hashed keys
-    matching_key = None
-    for key in all_keys:
-        if key.check_key(api_key):
-            matching_key = key
-            break
-
-    if not matching_key:
-        invalid_api_key_response()
-
-    # Update the last used timestamp for the API key
-    matching_key.update_last_used()
-
-    # Fetch the user associated with the matching API key
-    user = (
-        Users.query.filter_by(id=matching_key.user_id).first() if matching_key else None
-    )
-    if not user:
+    if error == "invalid_token":
+        invalid_token_response()
+    if error:
         invalid_api_key_response()
     return user
 

@@ -4,6 +4,7 @@ These are the endpoints that apps like Claude use to get permission to call
 the API for a user. See app/oauth_server.py for the overall flow.
 """
 
+import hmac
 from urllib.parse import quote, urlsplit
 
 from flask import (
@@ -24,6 +25,21 @@ from app.oauth_server import authorization, server_metadata
 from app.views import limiter
 
 oauth_bp = Blueprint("oauth_bp", __name__)
+
+# The introspection secret must be at least this long, or the endpoint stays off
+MIN_INTROSPECTION_SECRET_LENGTH = 32
+
+
+@oauth_bp.after_request
+def deny_framing(response):
+    """Stop other sites from embedding the consent page in a frame.
+
+    Otherwise a site could show our page invisibly over its own button and
+    trick a logged-in user into clicking Allow (clickjacking).
+    """
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Content-Security-Policy"] = "frame-ancestors 'none'"
+    return response
 
 
 @oauth_bp.route("/.well-known/oauth-authorization-server")
@@ -73,22 +89,14 @@ def authorize():
             + quote(request.full_path)
         )
 
-    if not _resource_is_ours():
-        return (
-            render_template(
-                "public/auth/oauth-consent.html",
-                error="This app asked for access to a service other than "
-                + current_app.config["APP_NAME"]
-                + ".",
-                user=current_user,
-            ),
-            400,
-        )
-
     # Validates client_id, redirect_uri, scope and the PKCE challenge
     try:
         grant = authorization.get_consent_grant(end_user=current_user)
     except OAuth2Error as error:
+        if error.redirect_uri:
+            # The redirect URI was valid, so the client gets the error (RFC 6749 4.1.2.1)
+            return authorization.handle_error_response(request, error)
+        # Unknown client or bad redirect URI: never redirect, show it here instead
         return (
             render_template(
                 "public/auth/oauth-consent.html",
@@ -97,6 +105,15 @@ def authorize():
             ),
             400,
         )
+
+    if not _resource_is_ours():
+        error = OAuth2Error(
+            error="invalid_target",
+            description="The requested resource is not served by this authorization server.",
+            state=grant.request.payload.state,
+            redirect_uri=grant.redirect_uri,
+        )
+        return authorization.handle_error_response(request, error)
 
     if request.method == "GET":
         return render_template(
@@ -122,9 +139,16 @@ def introspect():
     The MCP server calls this to check a bearer token before it accepts a
     request, so it can answer 401 and make Claude refresh or sign in again.
     Only callers holding MLS_MCP_INTROSPECTION_SECRET may use it.
+
+    It has no rate limit: behind the proxy every caller shares one IP, so a
+    limit would let anyone block the MCP server. Brute-forcing a secret of
+    32+ random characters isn't feasible, and the comparison takes constant time.
     """
     secret = current_app.config["MLS_MCP_INTROSPECTION_SECRET"]
-    if not secret or request.headers.get("x-introspection-secret") != secret:
+    provided = request.headers.get("x-introspection-secret", "")
+    if len(secret) < MIN_INTROSPECTION_SECRET_LENGTH or not hmac.compare_digest(
+        provided.encode("utf-8"), secret.encode("utf-8")
+    ):
         return jsonify({"error": "unauthorized"}), 401
 
     token_plain = request.form.get("token", "")
