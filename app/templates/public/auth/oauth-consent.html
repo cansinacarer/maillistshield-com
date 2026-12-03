@@ -1,0 +1,65 @@
+{% set page_title = "Authorize access" %}
+{% extends "public/layouts/auth.html" %}
+{% block content %}
+	<a
+		href="/"
+		class="d-block w-100 mb-4 col-md-4 text-center fs-3 fw-semibold text-decoration-none"
+		tabindex="-1"
+	>
+		<img
+			src="{{ url_for('static', filename='media/mail-list-shield-logo.png') }}"
+			alt="Mail List Shield Email Validation Service"
+			class="mobile-logo header-logo logo-light mx-auto"
+		/>
+		<img
+			src="{{ url_for('static', filename='media/mail-list-shield-logo-dark-mode.png') }}"
+			alt="Mail List Shield Email Validation Service"
+			class="mobile-logo header-logo logo-dark mx-auto"
+		/>
+	</a>
+	{% if error %}
+		<h2 class="h4 mb-3 fw-normal text-center">Can't connect</h2>
+		<div class="alert alert-danger" role="alert">{{ error }}</div>
+		<p class="text-body-secondary">
+			Go back to the app you came from and try connecting again.
+		</p>
+	{% else %}
+		<h2 class="h4 mb-3 fw-normal text-center">
+			<strong>{{ client_name }}</strong> wants to use your {{ APP_NAME }}
+			account
+		</h2>
+		<p class="mb-2">
+			Signed in as <strong>{{ user.email }}</strong>
+			({{ user.credits | thousandSeparator }} credits).
+			<a href="{{ url_for('auth_bp.logout') }}">Not you?</a>
+		</p>
+		<p class="mb-1">If you allow it, {{ client_name }} will be able to:</p>
+		<ul class="mb-3">
+			<li>Validate email addresses, using 1 credit each</li>
+			<li>See your credit balance</li>
+		</ul>
+		<p class="small text-body-secondary mb-3">
+			You'll be sent back to <strong>{{ redirect_host }}</strong>. You can
+			disconnect it later from the app you're connecting.
+		</p>
+		<form method="post" class="d-flex gap-2">
+			<input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+			<button
+				type="submit"
+				name="decision"
+				value="deny"
+				class="btn btn-outline-secondary w-50"
+			>
+				Deny
+			</button>
+			<button
+				type="submit"
+				name="decision"
+				value="allow"
+				class="btn btn-primary w-50"
+			>
+				Allow
+			</button>
+		</form>
+	{% endif %}
+{% endblock content %}

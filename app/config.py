@@ -86,6 +86,29 @@ class Config:
     GOOGLE_CLIENT_ID = config("GOOGLE_CLIENT_ID")
     GOOGLE_CLIENT_SECRET = config("GOOGLE_CLIENT_SECRET")
 
+    # OAuth 2.0 authorization server (lets apps like Claude act for a user)
+    # Access tokens last an hour; clients use the refresh token to get a new pair
+    OAUTH2_TOKEN_EXPIRES_IN = {"authorization_code": 3600, "refresh_token": 3600}
+    OAUTH2_REFRESH_TOKEN_GENERATOR = True
+    # A refresh token not used for this long (seconds) stops working
+    OAUTH2_REFRESH_TOKEN_LIFETIME = config(
+        "OAUTH2_REFRESH_TOKEN_LIFETIME", cast=int, default=30 * 24 * 3600
+    )
+    OAUTH2_SCOPES_SUPPORTED = ["validate"]
+    # Redirect URIs that Dynamic Client Registration accepts, besides loopback
+    # addresses (http://localhost:<port>/..., used by Claude Code)
+    OAUTH_ALLOWED_REDIRECT_URIS = config(
+        "OAUTH_ALLOWED_REDIRECT_URIS",
+        cast=Csv(),
+        default="https://claude.ai/api/mcp/auth_callback,https://claude.com/api/mcp/auth_callback",
+    )
+    # URL of the MCP server these tokens are for (RFC 8707 "resource")
+    MLS_MCP_RESOURCE_URL = config(
+        "MLS_MCP_RESOURCE_URL", default="https://mcp.maillistshield.com/mcp"
+    )
+    # Shared secret the MCP server sends to /oauth/introspect; empty disables it
+    MLS_MCP_INTROSPECTION_SECRET = config("MLS_MCP_INTROSPECTION_SECRET", default="")
+
     # Recaptcha v2 credentials
     RECAPTCHA_SITE_KEY = config("RECAPTCHA_SITE_KEY")
     RECAPTCHA_SECRET_KEY = config("RECAPTCHA_SECRET_KEY")

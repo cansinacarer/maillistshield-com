@@ -78,7 +78,15 @@ def create_app(config_class="app.config.Config", test_config=False):
     try:
         with app.app_context():
             # Import the table models
-            from app.models import Users, Tiers, BatchJobs, APIKeys
+            from app.models import (
+                Users,
+                Tiers,
+                BatchJobs,
+                APIKeys,
+                OAuth2Client,
+                OAuth2AuthorizationCode,
+                OAuth2Token,
+            )
 
             # Create the database tables if they don't exist
             db.create_all()
@@ -100,12 +108,19 @@ def create_app(config_class="app.config.Config", test_config=False):
     from app.views_private import private_bp
     from app.views_auth import auth_bp
     from app.views_api import api_bp
+    from app.views_oauth import oauth_bp
 
     # Register the Blueprints
     app.register_blueprint(public_bp, url_prefix="/")
     app.register_blueprint(private_bp, url_prefix="/app")
     app.register_blueprint(auth_bp, url_prefix="/")
     app.register_blueprint(api_bp, url_prefix="/api")
+    app.register_blueprint(oauth_bp, url_prefix="/")
+
+    # OAuth 2.0 authorization server, used by apps like Claude
+    from app.oauth_server import init_oauth_server
+
+    init_oauth_server(app)
 
     # Variables available in all templates
     @app.context_processor
